@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월드콘텍 관리자</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--navy:#0B2238;--green:#1D56C9;--green2:#1645A3;--bg:light-dark(#f2f5f8,#08131d);--ink:light-dark(#16232f,#e6edf4);--head:light-dark(#0B2238,#f2f6fa);--muted:light-dark(#566676,#9db0c2);--line:light-dark(#dfe6ed,#22374b);--soft:light-dark(#f2f5f8,#0f2133);--card:light-dark(#fff,#0e1d2c);--gt:light-dark(#1D56C9,#8DB6FF);--err:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3{color:var(--head);margin:0;line-height:1.25}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid transparent;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--green);color:#fff}
+.btn:hover{background:var(--green2)}.btn.ghost{background:var(--card);color:var(--head);border-color:var(--line)}.btn.ghost:hover{border-color:var(--green)}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn.del:hover{border-color:var(--err);color:var(--err)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 11px;min-height:44px;width:100%}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7em!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<style>
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--navy)}
+.login form{width:min(400px,100%);background:var(--card);border-radius:12px;padding:32px;display:grid;gap:14px}
+.login img{height:56px;width:auto;justify-self:start;margin-left:-10px}
+.login label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--head)}
+.login .err{color:var(--err);font-size:14px;margin:0;min-height:1em}
+.login .note{font-size:13px;color:var(--muted);margin:0}
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1300px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.top img{height:40px;width:auto}
+.top b{font-size:16px}
+.top nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.top nav a{color:#c9d6e2;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:6px}
+.top nav a.on,.top nav a:hover{background:#15344f;color:#fff}
+.top .r{display:flex;gap:8px}
+.top .r a,.top .r button{color:#c9d6e2;background:none;border:1px solid #2b4b69;border-radius:6px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+@media(max-width:767px){.top nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.top nav a{white-space:nowrap}.top .r{margin-left:auto}}
+.top .r .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--green);color:#fff;font-size:12px;margin-left:4px;padding:0 5px}
+main{max-width:1300px;margin:0 auto;padding:28px 20px 80px}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ph h1{font-size:28px}.ph p{margin:6px 0 0;color:var(--muted)}
+.warn{padding:12px 16px;border-left:4px solid var(--green);background:var(--card);border-radius:6px;margin:0 0 18px;font-size:14px;color:var(--muted)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar select,.bar input{width:auto;min-width:160px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+table.t{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+table.t th{background:var(--soft);color:var(--head);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:14px}
+table.t td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ck{width:22px;height:22px;min-height:22px}
+.muted{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:2px 7px;background:var(--soft);color:var(--muted)}
+.tag.g{background:var(--green);color:#fff}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 16px;display:grid;gap:12px;background:var(--card)}
+legend{font-weight:800;color:var(--head);padding:0 6px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--head)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:767px){.g3,.g2{grid-template-columns:1fr}}
+.sr{display:grid;grid-template-columns:1.5fr .6fr .7fr .9fr .8fr .9fr 44px;gap:6px;align-items:center}
+.sr.h{font-size:13px;color:var(--muted);font-weight:700}
+.sr input{min-height:40px;padding:6px 8px}
+.pr2{display:grid;grid-template-columns:1.5fr 1fr 44px;gap:6px}
+@media(max-width:899px){.sr{grid-template-columns:1fr 1fr;padding:10px;border:1px solid var(--line);border-radius:8px}.sr.h{display:none}}
+.x{width:44px;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;color:var(--muted);font-size:18px}
+.x:hover{color:var(--err);border-color:var(--err)}
+.mainchk{display:flex;align-items:center;gap:10px;padding:14px;border:2px solid var(--green);border-radius:8px}
+.mainchk input{width:24px;height:24px;min-height:24px;flex:none}
+.sw{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--line);border-radius:8px;font-weight:500;color:var(--ink)}
+.sw input{width:24px;height:24px;min-height:24px;flex:none;margin-top:1px}
+.sw b{color:var(--head);display:block}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.thumbs figure{margin:0;position:relative;width:160px}
+.thumbs figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.thumbs img,.thumbs svg{width:160px;height:112px;object-fit:contain;border-radius:6px;border:1px solid var(--line);display:block;background:#fff}
+.thumbs button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgb(0 0 0/.65);color:#fff;cursor:pointer}
+.rels{display:flex;flex-wrap:wrap;gap:6px 14px;max-height:220px;overflow:auto}
+.rels label{display:flex;gap:6px;align-items:center;font-weight:500;color:var(--ink)}
+.rels input{width:18px;min-height:18px;height:18px}
+.err{color:var(--err);font-size:14px;margin:0;min-height:1em}
+.cat{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px;margin-bottom:14px}
+.cat .hd{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.cat .hd input{font-weight:800;font-size:18px;color:var(--head)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.gl .gi{display:flex;gap:6px;align-items:center}
+.gl .gi span{font-size:13px;color:var(--muted);flex:none;width:44px;text-align:right}
+.inq{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px;margin-bottom:12px;display:grid;gap:8px}
+.inq.done{opacity:.6}
+.inq pre{margin:0;white-space:pre-wrap;font:inherit;font-size:15px;background:var(--soft);border-radius:6px;padding:10px 12px}
+.inq .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+dialog{border:0;border-radius:12px;padding:0;max-width:min(480px,calc(100% - 32px));width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(5 15 25/.55)}
+.dl{padding:24px;display:grid;gap:12px}.dl p{margin:0;color:var(--muted)}.dl .acts{display:flex;gap:8px;justify-content:flex-end}
+</style>
+<div id="root"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<style>
+.cols{display:grid;gap:6px}
+.cr{display:grid;grid-template-columns:1.4fr 1fr 36px 36px 40px;gap:6px;align-items:center}
+.cr.h{font-size:13px;color:var(--muted);font-weight:700}
+.cr input{min-height:40px;padding:6px 8px}
+.mini{width:36px;min-height:36px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;color:var(--head);font-size:15px;padding:0}
+.mini:disabled{opacity:.35;cursor:default}
+.grid{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.grid table{border-collapse:collapse;min-width:100%;font-size:14px}
+.grid th{background:var(--soft);padding:8px 6px;text-align:left;white-space:nowrap;font-size:13px;color:var(--head);position:sticky;top:0}
+.grid td{padding:4px;border-top:1px solid var(--line);vertical-align:middle}
+.grid td input{min-height:38px;padding:5px 7px;font-size:15px;min-width:90px}
+.grid td.k input{min-width:180px}
+.grid .tools{display:flex;gap:4px;white-space:nowrap}
+.grid .rp{display:flex;gap:4px;align-items:center;white-space:nowrap}
+.rp label.up{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:32px;padding:0 8px;border:1px dashed var(--line);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted)}
+.rp label.up input{display:none}
+.rp img{width:44px;height:32px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.rp .xx{border:0;background:none;color:var(--err);cursor:pointer;font-size:16px;padding:0 2px}
+.picker{display:grid;gap:8px}
+.picker .sel{display:flex;gap:6px;flex-wrap:wrap}
+.picker .sel span{display:inline-flex;gap:6px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:3px 6px 3px 12px;font-size:14px}
+.picker .sel button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:16px}
+.picker .list{max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 10px}
+.picker .list label{display:flex;gap:6px;align-items:center;font-weight:500;color:var(--ink);font-size:14px}
+.picker .list input{width:18px;height:18px;min-height:18px}
+.imgs{display:flex;gap:10px;flex-wrap:wrap}
+.imgs figure{margin:0;position:relative;width:140px}
+.imgs img{width:140px;height:100px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block;background:#fff}
+.imgs button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgb(0 0 0/.65);color:#fff;cursor:pointer}
+.imgs label.add{width:140px;height:100px;border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--muted);cursor:pointer;font-weight:600}
+.imgs label.add input{display:none}
+.gr{display:grid;grid-template-columns:1fr 36px 36px 64px 40px;gap:6px;align-items:center}
+.paste textarea{font-size:14px;font-family:ui-monospace,Consolas,monospace}
+details.hlp{font-size:14px;color:var(--muted)}details.hlp summary{cursor:pointer;font-weight:700;color:var(--head)}
+</style>
+<script src="common.js"></script>
+<script>
+{
+const {esc,has,isRef,pic,hydrate,art,thumb}=WC;
+const $=s=>document.querySelector(s);
+const HASH='83d4063fdeb9f887dabaa826a63d69eed4f4e84a1a14537266f4ae77b54a5b63';
+let D=WC.loadData(),SET=WC.loadSet(),ed=null,orig=null,fCat='',fQ='',imp=null,relQ='',simQ='';
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+WC.onWarn(toast);
+const save=()=>WC.saveData(D);
+const I=id=>D.items.find(p=>p.id===id);
+const C=id=>D.cats.find(c=>c.id===id);
+const G=id=>{for(const c of D.cats){const g=c.groups.find(g=>g.id===id);if(g)return {...g,cat:c}}return null};
+const authed=()=>{try{return sessionStorage.getItem('wc2-auth')==='1'}catch(e){return window.__auth}};
+const setAuth=v=>{try{v?sessionStorage.setItem('wc2-auth','1'):sessionStorage.removeItem('wc2-auth')}catch(e){}window.__auth=v};
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const confirmDlg=(msg,ok)=>{const d=$('#dlg');d.innerHTML=`<div class="dl"><h3>${msg}</h3><div class="acts"><button class="btn ghost" data-close>취소</button><button class="btn" data-ok>확인</button></div></div>`;d.showModal();d.querySelector('[data-ok]').onclick=()=>{d.close();ok()}};
+const refsOf=it=>[it.thumb,...it.photos,...it.draws,...it.site,...it.rows.flatMap(r=>[r.img,r.draw])].filter(r=>typeof r==='string'&&r.startsWith('idb:'));
+const draw=()=>{render();hydrate($('#root'))};
+
+function loginView(){
+ return `<div class="login"><form id="loginForm" novalidate><img src="logo.svg" alt="월드콘텍 WORLD CONTEC"><h1 style="font-size:22px">관리자 로그인</h1>
+ <label>아이디<input id="lid" autocomplete="username" autocapitalize="none"></label>
+ <label>비밀번호<input id="lpw" type="password" autocomplete="current-password"></label>
+ <p class="err" id="lerr" role="alert"></p><button class="btn" style="min-height:50px">로그인</button>
+ <p class="note">시안에서는 이 브라우저 안에서만 확인하는 임시 로그인입니다. 실제 사이트는 서버에서 확인합니다.</p>
+ <p class="note"><a href="index.html">홈페이지로 돌아가기</a></p></form></div>`;
+}
+const TABS=[['products','제품 관리'],['categories','분류·메뉴 관리'],['import','엑셀 일괄 등록'],['inquiries','견적 문의'],['settings','사이트 설정']];
+function shell(body){
+ const h=location.hash.slice(1)||'products',n=WC.loadInq().filter(q=>!q.done).length;
+ return `<header class="top"><div class="in"><img src="logo-white.svg" alt="월드콘텍"><b>관리자</b><nav>${TABS.map(([k,t])=>`<a href="#${k}" class="${h===k||(h==='edit'&&k==='products')?'on':''}">${t}${k==='inquiries'&&n?`<span style="display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--green);color:#fff;font-size:12px;margin-left:4px;padding:0 5px">${n}</span>`:''}</a>`).join('')}</nav><div class="r"><a href="index.html" target="_blank" rel="noopener">홈페이지 보기</a><button data-logout>로그아웃</button></div></div></header>
+ <main><p class="warn">시안 관리자 화면입니다. 여기서 바꾼 내용과 사진은 지금 쓰는 브라우저에만 저장됩니다. 카페24에 올리는 실제 사이트에서는 서버에 저장되어 모든 방문자에게 보입니다.</p>${body}</main>`;
+}
+const catOpts=(v,withAll)=>`${withAll?'<option value="">전체 분류</option>':''}${D.cats.map(c=>`<option value="${esc(c.id)}" ${v===c.id?'selected':''}>${esc(c.name)}</option>${c.groups.map(g=>`<option value="${esc(g.id)}" ${v===g.id?'selected':''}>　└ ${esc(g.name)}</option>`).join('')}`).join('')}`;
+
+/* ── 제품 목록 ── */
+function vProducts(){
+ const q=fQ.trim().toLowerCase();
+ const list=D.items.filter(p=>(!fCat||p.cat===fCat||p.grp===fCat)&&(!q||p.name.toLowerCase().includes(q)));
+ return `<div class="ph"><div><h1>제품 관리</h1><p>제품(소분류) ${D.items.length}종 · 메인화면 표시 ${D.items.filter(p=>p.main).length}종. 제품마다 규격·단가표를 여러 줄 넣을 수 있습니다.</p></div><button class="btn" data-new>새 제품 등록</button></div>
+ <div class="bar"><select id="fCat" aria-label="분류로 거르기">${catOpts(fCat,true)}</select><input id="fQ" value="${esc(fQ)}" placeholder="제품명 검색" aria-label="제품명 검색"><span class="muted">${list.length}종</span></div>
+ <div class="scroll"><table class="t stack"><thead><tr><th>메인 표시</th><th>제품명</th><th>분류</th><th>규격 행</th><th>사진·도면·시공</th><th>관리</th></tr></thead><tbody>
+ ${list.map(p=>`<tr><td><input type="checkbox" class="ck" data-main="${esc(p.id)}" ${p.main?'checked':''} aria-label="${esc(p.name)} 메인화면 표시"></td><td><b>${esc(p.name)}</b></td><td class="muted">${esc(C(p.cat)?.name||'')} › ${esc(G(p.grp)?.name||'')}</td><td>${p.rows.length?p.rows.length+'줄':'<span class="muted">없음</span>'}</td><td class="muted">${p.photos.length}·${p.draws.length+p.rows.filter(r=>isRef(r.draw)).length}·${p.site.length}</td><td style="white-space:nowrap"><button class="btn sm ghost" data-edit="${esc(p.id)}">수정</button> <button class="btn sm ghost del" data-del="${esc(p.id)}">삭제</button></td></tr>`).join('')}
+ </tbody></table></div>`;
+}
+
+/* ── 제품 편집 ── */
+function imgList(key,label){
+ return `<div class="imgs">${ed[key].map((r,i)=>`<figure>${pic(r,label+' '+(i+1))}<button type="button" data-rmimg="${key}|${i}" aria-label="${label} ${i+1} 삭제">×</button></figure>`).join('')}<label class="add">+ ${label} 추가<br>(여러 장 가능)<input type="file" accept="image/*" multiple data-up="${key}"></label></div>`;
+}
+function picker(key,q,label){
+ const chosen=ed[key].map(I).filter(Boolean);const qq=q.trim().toLowerCase();
+ const pool=D.items.filter(p=>p.id!==ed.id&&!ed[key].includes(p.id)&&(qq?p.name.toLowerCase().includes(qq):p.cat===ed.cat)).slice(0,120);
+ return `<div class="picker"><div class="sel">${chosen.length?chosen.map(p=>`<span>${esc(p.name)}<button type="button" data-unpick="${key}|${esc(p.id)}" aria-label="${esc(p.name)} 빼기">×</button></span>`).join(''):'<span class="muted" style="border:0;background:none;padding:0">선택한 제품이 없습니다</span>'}</div>
+ <input data-pq="${key}" value="${esc(q)}" placeholder="${label} 검색 (비우면 같은 대분류 제품)"><div class="list">${pool.map(p=>`<label><input type="checkbox" data-pick="${key}|${esc(p.id)}">${esc(p.name)}</label>`).join('')||'<span class="muted">맞는 제품이 없습니다</span>'}</div></div>`;
+}
+function vEdit(){
+ if(!ed)return vProducts();const e=ed,c=C(e.cat);
+ const rp=(r,i,k,l)=>`<span class="rp">${isRef(r[k])?`${pic(r[k],l)}<button type="button" class="xx" data-rmrow="${i}|${k}" aria-label="${l} 삭제">×</button>`:`<label class="up">${l}<input type="file" accept="image/*" data-uprow="${i}|${k}"></label>`}</span>`;
+ return `<div class="ph"><div><h1>${e.id?'제품 수정':'새 제품 등록'} — ${esc(e.name||'이름 없음')}</h1><p>비워 둔 항목과 값이 없는 열은 홈페이지에 나타나지 않습니다.</p></div><div class="bar" style="margin:0"><button class="btn" form="aForm">저장</button><button type="button" class="btn ghost" data-cancel>취소</button></div></div>
+ <form id="aForm" novalidate>
+ <fieldset><legend>기본 정보</legend>
+  <label class="mainchk"><input type="checkbox" data-f="main" ${e.main?'checked':''}><span>메인화면 표시 — 체크하면 홈페이지 첫 화면 ‘주요 제품’에 나옵니다</span></label>
+  <div class="g3"><label>대분류 (상단 메뉴)<select data-f="cat">${D.cats.map(x=>`<option value="${esc(x.id)}" ${x.id===e.cat?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+  <label>중분류<select data-f="grp">${(c?.groups||[]).map(g=>`<option value="${esc(g.id)}" ${g.id===e.grp?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>
+  <label><span>제품명 (소분류) <span style="color:var(--gt)">(필수)</span></span><input data-f="name" value="${esc(e.name)}" placeholder="예: 1련 암거"></label></div>
+  <div class="g2"><label>한 줄 소개<input data-f="summary" value="${esc(e.summary)}"></label><label>사진이 없을 때 쓸 그림<select data-f="kind">${WC.KINDS.map(([k,l])=>`<option value="${k}" ${k===e.kind?'selected':''}>${l}</option>`).join('')}</select></label></div>
+  <div><b style="font-size:14px;color:var(--head)">대표 이미지 (목록·동그라미 아이콘)</b><div class="imgs" style="margin-top:6px"><figure>${thumb(e)}${isRef(e.thumb)?'<button type="button" data-rmthumb aria-label="대표 이미지 삭제">×</button>':''}</figure><label class="add">대표 이미지 바꾸기<input type="file" accept="image/*" data-upthumb></label></div><p class="muted" style="margin:6px 0 0">비우면 첫 번째 제품 사진, 그것도 없으면 그림이 나옵니다.</p></div>
+ </fieldset>
+
+ <fieldset><legend>단가표 열 구성</legend>
+  <p class="muted" style="margin:0">케이토목처럼 제품마다 열이 다릅니다. 제목 아래 칸은 표 두 번째 줄의 작은 안내(예: 내경기준)입니다.</p>
+  <div class="bar" style="margin:0"><select id="presetSel" aria-label="열 구성 불러오기"><option value="">열 구성 불러오기…</option>${WC.PRESETS.map(([l,n])=>`<option value="${esc(n)}">${esc(l)}</option>`).join('')}</select><button type="button" class="btn sm ghost" data-addcol>열 추가</button></div>
+  <div class="cols"><div class="cr h"><span>열 제목 (괄호 안은 작은 글씨)</span><span>아래 안내</span><span></span><span></span><span></span></div>
+  ${e.cols.map((c,i)=>`<div class="cr"><input data-col="${i}|label" value="${esc(c.label)}" aria-label="열 ${i+1} 제목"><input data-col="${i}|note" value="${esc(c.note||'')}" aria-label="열 ${i+1} 안내"><button type="button" class="mini" data-colmv="${i}|-1" ${i===0?'disabled':''} aria-label="왼쪽으로">↑</button><button type="button" class="mini" data-colmv="${i}|1" ${i===e.cols.length-1?'disabled':''} aria-label="오른쪽으로">↓</button><button type="button" class="x" data-rmcol="${i}" aria-label="열 ${i+1} 삭제" ${c.k==='spec'?'disabled':''}>×</button></div>`).join('')}</div>
+ </fieldset>
+
+ <fieldset><legend>규격·단가표 (${e.rows.length}줄)</legend>
+  <div class="grid"><table><thead><tr><th>#</th>${e.cols.map(c=>`<th>${esc(c.label)}</th>`).join('')}<th>행 사진</th><th>행 도면</th><th></th></tr></thead><tbody>
+  ${e.rows.map((r,i)=>`<tr><td class="muted">${i+1}</td>${e.cols.map(c=>`<td class="${c.k==='spec'?'k':''}"><input data-cell="${i}|${esc(c.k)}" value="${esc(r[c.k])}" placeholder="${c.k==='name'?esc(e.name):''}" aria-label="${i+1}행 ${esc(c.label)}"></td>`).join('')}<td>${rp(r,i,'img','사진')}</td><td>${rp(r,i,'draw','도면')}</td><td><div class="tools"><button type="button" class="mini" data-rowmv="${i}|-1" ${i===0?'disabled':''} aria-label="위로">↑</button><button type="button" class="mini" data-rowmv="${i}|1" ${i===e.rows.length-1?'disabled':''} aria-label="아래로">↓</button><button type="button" class="mini" data-rowdup="${i}" aria-label="복사">⧉</button><button type="button" class="mini" data-rmrowx="${i}" aria-label="${i+1}행 삭제">×</button></div></td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="bar" style="margin:0"><button type="button" class="btn sm ghost" data-addrow>행 추가</button><span class="muted">품명 칸을 비우면 제품명이 들어갑니다. 행 도면은 팝업에서 그 규격의 도면으로 보입니다.</span></div>
+  <details class="hlp paste"><summary>엑셀에서 복사해 붙여넣기</summary><p>엑셀에서 아래 열 순서대로 범위를 복사해 붙여 넣으세요: <b>${e.cols.map(c=>esc(c.label)).join(' → ')}</b></p><textarea id="pasteBox" rows="5" placeholder="엑셀에서 복사한 칸을 여기에 붙여 넣기"></textarea><div class="bar" style="margin:8px 0 0"><button type="button" class="btn sm" data-paste="add">뒤에 추가</button><button type="button" class="btn sm ghost" data-paste="replace">기존 행 바꾸기</button></div></details>
+  <label>표 아래 안내<input data-f="note" value="${esc(e.note)}" placeholder="예: 상차수량은 25톤 차량 기준입니다."></label>
+ </fieldset>
+
+ <fieldset><legend>공정연결(연관)상품 · 대체상품</legend><div class="g2"><div><b style="color:var(--head)">공정연결(연관)상품</b>${picker('related',relQ,'연관상품')}</div><div><b style="color:var(--head)">대체상품</b>${picker('similar',simQ,'대체상품')}</div></div></fieldset>
+
+ <fieldset><legend>제품 정보 (사진 팝업과 제품 페이지에 표시)</legend><div class="g2">
+  <label>용도<textarea data-info="use" rows="2">${esc(e.info.use)}</textarea></label><label>소재<textarea data-info="material" rows="2">${esc(e.info.material)}</textarea></label>
+  <label>설치장소<textarea data-info="place" rows="2">${esc(e.info.place)}</textarea></label><label>시공방법<textarea data-info="method" rows="2">${esc(e.info.method)}</textarea></label></div>
+  <label>상세설명<textarea data-f="detail" rows="4">${esc(e.detail)}</textarea></label></fieldset>
+
+ <fieldset><legend>사진 · 도면 · 시공사진</legend>
+  <div><b style="color:var(--head)">제품 사진</b>${imgList('photos','제품 사진')}</div>
+  <div><b style="color:var(--head)">도면 이미지</b>${imgList('draws','도면')}</div>
+  <div><b style="color:var(--head)">시공사진</b>${imgList('site','시공사진')}</div>
+  <div class="g2"><label>도면보기 링크 (PDF·CAD)<input data-f="drawing" value="${esc(e.drawing)}" placeholder="https://"></label><label>물가정보 링크<input data-f="priceRef" value="${esc(e.priceRef)}" placeholder="https://"></label></div>
+ </fieldset>
+ <p class="err" id="aErr" role="alert"></p>
+ <div class="bar"><button class="btn" style="min-height:52px;padding:0 28px">저장</button><button type="button" class="btn ghost" data-cancel>취소</button></div></form>`;
+}
+
+/* ── 분류·메뉴 ── */
+function vCats(){
+ return `<div class="ph"><div><h1>분류·메뉴 관리</h1><p>대분류는 상단 메뉴, 중분류는 펼침 메뉴 제목입니다. 이름과 순서를 바꾸면 홈페이지 메뉴, 모바일 메뉴, 첫 화면 탭에 바로 반영됩니다.</p></div><button class="btn" data-addcat>대분류 추가</button></div>
+ ${D.cats.map((c,ci)=>`<div class="cat"><div class="hd"><input data-cname="${esc(c.id)}" value="${esc(c.name)}" aria-label="대분류 이름"><button class="mini" data-cmv="${ci}|-1" ${ci===0?'disabled':''} aria-label="위로">↑</button><button class="mini" data-cmv="${ci}|1" ${ci===D.cats.length-1?'disabled':''} aria-label="아래로">↓</button><button class="btn sm ghost del" data-delcat="${esc(c.id)}">삭제</button></div>
+ <div style="display:grid;gap:6px">${c.groups.map((g,gi)=>`<div class="gr"><input data-gname="${esc(g.id)}" value="${esc(g.name)}" aria-label="중분류 이름"><button class="mini" data-gmv="${esc(c.id)}|${gi}|-1" ${gi===0?'disabled':''} aria-label="위로">↑</button><button class="mini" data-gmv="${esc(c.id)}|${gi}|1" ${gi===c.groups.length-1?'disabled':''} aria-label="아래로">↓</button><a class="muted" href="#products" data-fgrp="${esc(g.id)}" style="font-size:13px">${D.items.filter(p=>p.grp===g.id).length}종 ›</a><button class="x" data-delgrp="${esc(g.id)}" aria-label="${esc(g.name)} 삭제">×</button></div>`).join('')}</div>
+ <div style="margin-top:10px"><button class="btn sm ghost" data-addgrp="${esc(c.id)}">중분류 추가</button></div></div>`).join('')}
+ <p class="muted">‘${esc(SET.guideLabel)}’ 메뉴 이름은 사이트 설정에서 바꿉니다. 중분류 안의 제품 순서는 제품을 다른 중분류로 옮기거나 새로 등록해 조정합니다.</p>`;
+}
+
+/* ── 엑셀 ── */
+const XMAP=[['품명','name'],['규격','spec'],['단위','unit'],['중량','weight'],['도매단가','price'],['판매가','price'],['단가','price'],['상차수량','load'],['운반비','freight'],['설치비','install'],['S/G규격','sg'],['S/G단가','sgp'],['파레트','pallet'],['상세설명','memo'],['색상','color']];
+const keyOf=h=>{const b=h.replace(/\(.*\)/,'').replace(/\s/g,'');for(const [n,k] of XMAP)if(b.startsWith(n))return k;return null};
+function vImport(){
+ return `<div class="ph"><div><h1>엑셀 일괄 등록</h1><p>엑셀 한 줄 = 규격 한 줄입니다. 같은 ‘소분류’ 줄은 한 제품의 단가표로 묶입니다.</p></div></div>
+ <div class="box" style="display:grid;gap:14px"><h3>엑셀 첫 줄(제목)</h3><div class="scroll"><table class="t"><thead><tr><th>대분류</th><th>중분류</th><th>소분류</th><th>품명</th><th>규격</th><th>단위</th><th>중량</th><th>도매단가</th><th>상차수량</th><th>운반비예상</th><th>설치비예상</th><th>…그 밖의 열</th><th>메인표시</th></tr></thead><tbody><tr><td>철근콘크리트</td><td>암거</td><td>1련 암거</td><td>1련암거</td><td>(우리 규격)</td><td>본</td><td>…</td><td>(우리 단가)</td><td>…</td><td>…</td><td>…</td><td></td><td>Y</td></tr></tbody></table></div>
+ <ul class="muted" style="margin:0;padding-left:20px"><li>대분류·중분류·소분류가 없으면 새로 만들어집니다.</li><li>이미 있는 제품은 단가표를 엑셀 내용으로 바꿉니다. 사진·도면·연관상품은 그대로 둡니다.</li><li>‘S/G규격’, ‘파레트’, ‘색상’처럼 위 목록에 없는 제목도 그 이름 그대로 열이 됩니다. 제목에 괄호를 붙이면 작은 글씨로 나옵니다. 예: 상차수량(본/25톤)</li></ul>
+ <div class="bar" style="margin:0"><button class="btn ghost sm" data-copyhead>제목 줄 복사 (엑셀에 붙여 넣기)</button></div>
+ <label>엑셀 파일 (.xlsx, .xls, .csv)<input type="file" id="xfile" accept=".xlsx,.xls,.csv"></label>
+ <div id="impRes">${imp?impPreview():''}</div></div>`;
+}
+function impPreview(){
+ const {rows,groups,newCats,newGrps,upd,add,extra}=imp;
+ return `<div style="display:grid;gap:10px"><h3>읽은 내용 확인</h3><p style="margin:0">${rows}줄 → 제품 ${groups.length}종 (새 제품 ${add}종, 단가표 교체 ${upd}종)${newCats.length?` · 새 대분류: ${newCats.map(esc).join(', ')}`:''}${newGrps.length?` · 새 중분류 ${newGrps.length}개`:''}${extra.length?` · 추가 열: ${extra.map(esc).join(', ')}`:''}</p>
+ <div class="scroll" style="max-height:320px"><table class="t"><thead><tr><th>분류</th><th>소분류</th><th>규격 줄</th><th>메인</th></tr></thead><tbody>${groups.slice(0,300).map(g=>`<tr><td class="muted">${esc(g.cat)} › ${esc(g.grp)}</td><td>${esc(g.name)}</td><td>${g.rows.length}</td><td>${g.main?'Y':''}</td></tr>`).join('')}</tbody></table></div>
+ <div class="bar" style="margin:0"><button class="btn" data-impok>이대로 등록</button><button class="btn ghost" data-impcancel>취소</button></div></div>`;
+}
+let xlsxP=null;
+const loadXLSX=()=>xlsxP||(xlsxP=new Promise((res,rej)=>{if(window.XLSX)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>{xlsxP=null;rej()};document.head.appendChild(s)}));
+async function readExcel(file){
+ await loadXLSX();
+ const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+ const aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false});
+ const head=(aoa[0]||[]).map(h=>String(h).trim());
+ const idx=n=>head.findIndex(h=>h.replace(/\s/g,'')===n);
+ const iC=idx('대분류'),iG=idx('중분류'),iS=idx('소분류'),iM=idx('메인표시');
+ if(iS<0)throw new Error('소분류');
+ const fields=head.map((h,i)=>[i,h]).filter(([i,h])=>h&&![iC,iG,iS,iM].includes(i)).map(([i,h])=>({i,label:h,k:keyOf(h)}));
+ const extra=fields.filter(f=>!f.k).map(f=>f.label);
+ const map=new Map();let rows=0;
+ for(const r of aoa.slice(1)){const v=i=>i<0?'':String(r[i]??'').trim();const name=v(iS);if(!name)continue;rows++;
+  const cat=v(iC)||'기타',grp=v(iG)||'기타',key=cat+'|'+grp+'|'+name;
+  if(!map.has(key))map.set(key,{cat,grp,name,main:false,rows:[]});const g=map.get(key);
+  if(/^(y|yes|o|예|1|true)$/i.test(v(iM)))g.main=true;
+  const row={};fields.forEach(f=>{const val=v(f.i);if(has(val))row[f.k||'x:'+f.label]=val});if(Object.keys(row).length)g.rows.push(row);}
+ const groups=[...map.values()];
+ const newCats=[...new Set(groups.map(g=>g.cat))].filter(n=>!D.cats.some(c=>c.name===n));
+ const gk=new Set(D.cats.flatMap(c=>c.groups.map(g=>c.name+'|'+g.name)));
+ const newGrps=[...new Set(groups.map(g=>g.cat+'|'+g.grp))].filter(k=>!gk.has(k));
+ let upd=0,add=0;groups.forEach(g=>{const c=D.cats.find(c=>c.name===g.cat),gr=c?.groups.find(x=>x.name===g.grp);if(gr&&D.items.some(p=>p.grp===gr.id&&p.name===g.name))upd++;else add++});
+ return {rows,groups,newCats,newGrps,upd,add,extra,fields};
+}
+function applyImport(){
+ for(const g of imp.groups){
+  let c=D.cats.find(c=>c.name===g.cat);if(!c){c={id:WC.newId('c'),name:g.cat,groups:[]};D.cats.push(c)}
+  let gr=c.groups.find(x=>x.name===g.grp);if(!gr){gr={id:WC.newId('g'),name:g.grp};c.groups.push(gr)}
+  let p=D.items.find(p=>p.grp===gr.id&&p.name===g.name);
+  if(!p){p=WC.blankItem({id:WC.newId('p'),cat:c.id,grp:gr.id,name:g.name,kind:WC.kindOf(g.name),cols:WC.preset(g.name)});D.items.push(p)}
+  /* 열 맞추기: 엑셀 제목을 열 제목으로 */
+  for(const f of imp.fields){
+   const k=f.k||null;let col=k?p.cols.find(c=>c.k===k):p.cols.find(c=>c.label===f.label);
+   if(!col){col={k:k||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),label:f.label,note:''};p.cols.push(col)}
+   else if(f.label.includes('('))col.label=f.label;
+   f._k=col.k;
+  }
+  p.rows=g.rows.map(r=>{const o={id:WC.newId('r')};for(const f of imp.fields){const v=r[f.k||'x:'+f.label];if(has(v))o[f._k]=v}return o});
+  if(g.main)p.main=true;
+ }
+ if(save()){toast(`제품 ${imp.groups.length}종을 등록했습니다`);imp=null;draw()}
+}
+
+/* ── 문의 ── */
+function vInq(){
+ const l=WC.loadInq();
+ return `<div class="ph"><div><h1>견적 문의</h1><p>홈페이지에서 들어온 문의입니다. 새 문의 ${l.filter(q=>!q.done).length}건 · 전체 ${l.length}건</p></div></div>
+ ${l.length?l.map(q=>{const txt=[(q.items||[]).map((it,i)=>`${i+1}. ${it.name}${it.spec?' / '+it.spec:''} / ${it.qty}${it.unit||'개'}`).join('\n'),'',[['성함',q.name],['회사·현장명',q.company],['휴대폰',q.phone],['이메일',q.email],['현장 주소',q.site],['납품 희망일',q.date],['요청사항',q.memo]].filter(([,v])=>has(v)).map(([k,v])=>`${k}: ${v}`).join('\n')].join('\n');
+  return `<div class="inq ${q.done?'done':''}"><div class="hd"><span class="tag ${q.done?'':'g'}">${q.done?'처리 완료':'새 문의'}</span><b>${esc(q.kind||'')}</b><span class="muted">${esc(q.at)}</span><span style="flex:1"></span><button class="btn sm ghost" data-done="${esc(q.id)}">${q.done?'새 문의로 되돌리기':'처리 완료'}</button><button class="btn sm ghost" data-cpinq="${esc(q.id)}">복사</button><button class="btn sm ghost del" data-delinq="${esc(q.id)}">삭제</button></div><pre id="iq-${esc(q.id)}">${esc(txt)}</pre></div>`}).join(''):'<div class="box muted">아직 들어온 문의가 없습니다.</div>'}`;
+}
+
+/* ── 설정 ── */
+function vSet(){
+ const S=SET,f=(k,l,ph='')=>`<label>${l}<input data-set="${k}" value="${esc(S[k])}" placeholder="${ph}"></label>`;
+ const heroRef=isRef(S.heroImg)?S.heroImg:'hero.webp';
+ return `<div class="ph"><div><h1>사이트 설정</h1><p>홈페이지 하단, 오시는 길, 문의 버튼, 메뉴에 쓰이는 정보입니다. 비운 항목은 나타나지 않습니다.</p></div></div>
+ <form id="sForm" novalidate>
+ <fieldset><legend>회사 정보</legend><div class="g3">${f('company','상호')}${f('ceo','대표자')}${f('bizno','사업자등록번호')}</div>${f('addr','주소')}</fieldset>
+ <fieldset><legend>연락처</legend><div class="g3">${f('tel','대표 전화')}${f('fax','팩스')}${f('mobile','담당자 휴대폰 (문자 수신)')}</div><div class="g2">${f('email','담당자 이메일 (견적 수신)')}${f('hours','운영 시간','예: 평일 08:00 ~ 17:00')}</div></fieldset>
+ <fieldset><legend>메뉴</legend>${f('guideLabel','안내 메뉴 이름 (상단 메뉴 오른쪽)')}<p class="muted" style="margin:0">제품 메뉴(대분류·중분류) 이름은 ‘분류·메뉴 관리’에서 바꿉니다.</p></fieldset>
+ <fieldset><legend>첫 화면 대표 사진</legend><div class="imgs"><figure>${pic(heroRef,'현재 대표 사진')}${isRef(S.heroImg)?'<button type="button" data-rmhero aria-label="기본 사진으로">×</button>':''}</figure><label class="add">사진 바꾸기<br>(가로 10:7 권장)<input type="file" accept="image/*" id="heroUp"></label></div></fieldset>
+ <fieldset><legend>견적 문의 알림</legend>
+  <label class="sw"><input type="checkbox" data-set="notifyEmail" ${S.notifyEmail?'checked':''}><span><b>이메일로 받기 (기본)</b>견적 문의가 들어오면 담당자 이메일로 내용을 보냅니다.</span></label>
+  <label class="sw"><input type="checkbox" data-set="notifySms" ${S.notifySms?'checked':''}><span><b>문자로도 받기</b>담당자 휴대폰으로 알림 문자를 보냅니다. 실제 사이트에서는 문자 발송 서비스(유료)에 가입하고 연결해야 작동합니다.</span></label>
+  <label class="sw"><input type="checkbox" data-set="smsButton" ${S.smsButton?'checked':''}><span><b>제품 페이지에 ‘문자보내기’ 버튼 쓰기</b>켜면 고객이 자기 휴대폰 문자 앱으로 담당자에게 문자를 보냅니다. 끄면 ‘이 제품 문의’ 버튼으로 이메일 접수됩니다.</span></label>
+ </fieldset>
+ <fieldset><legend>나라장터 직접생산 품목 (첫 화면에 표시)</legend><label>한 줄에 하나씩, ‘품목|유효기간’ 형식<textarea data-set="certs" rows="4">${esc(S.certs)}</textarea></label></fieldset>
+ <div class="bar"><button class="btn" style="min-height:52px;padding:0 28px">설정 저장</button></div></form>`;
+}
+
+function render(){
+ if(!authed()){$('#root').innerHTML=loginView();setTimeout(()=>$('#lid')?.focus());return}
+ const h=location.hash.slice(1)||'products';
+ $('#root').innerHTML=shell(h==='edit'?vEdit():h==='categories'?vCats():h==='import'?vImport():h==='inquiries'?vInq():h==='settings'?vSet():vProducts());
+ hydrate($('#root'));
+}
+addEventListener('hashchange',()=>{if(location.hash!=='#edit'&&ed){discard()}draw();scrollTo(0,0)});
+function discard(){if(!ed)return;const keep=new Set(orig?refsOf(orig):[]);refsOf(ed).forEach(r=>keep.has(r)||WC.delImg(r));ed=null;orig=null}
+const blankRow=()=>({id:WC.newId('r')});
+const keepFocus=fn=>{const a=document.activeElement,pos=a?.selectionStart,eid=a?.id,ds=a?.dataset&&Object.entries(a.dataset)[0];fn();const n=eid?document.getElementById(eid):ds?document.querySelector(`[data-${ds[0].replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${CSS.escape(ds[1])}"]`):null;if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}};
+
+document.addEventListener('click',async ev=>{
+ const t=ev.target.closest('button,a');if(!t)return;const X=t.dataset;
+ if('close' in X){$('#dlg').close();return}
+ if('logout' in X){setAuth(false);draw();return}
+ if('new' in X){const c=C(fCat)||G(fCat)?.cat||D.cats[0],g=G(fCat);ed=WC.blankItem({cat:c.id,grp:(g&&g.cat.id===c.id?g.id:c.groups[0]?.id)||'',rows:[blankRow()]});orig=null;location.hash='edit';draw();return}
+ if(X.edit){ed=structuredClone(I(X.edit));orig=structuredClone(ed);if(!ed.rows.length)ed.rows.push(blankRow());relQ=simQ='';location.hash='edit';draw();return}
+ if(X.del){const p=I(X.del);confirmDlg(`‘${esc(p.name)}’을 삭제할까요?`,()=>{refsOf(p).forEach(WC.delImg);D.items=D.items.filter(x=>x.id!==p.id);D.items.forEach(x=>{x.related=x.related.filter(r=>r!==p.id);x.similar=x.similar.filter(r=>r!==p.id)});save();draw();toast('삭제했습니다')});return}
+ if('cancel' in X){discard();location.hash='products';return}
+ if(X.fgrp){fCat=X.fgrp;return}
+ /* 편집 */
+ if(ed){
+  if('addcol' in X){ed.cols.push({k:'c'+Date.now().toString(36),label:'새 열',note:''});draw();return}
+  if(X.rmcol){const c=ed.cols[+X.rmcol];confirmDlg(`‘${esc(c.label)}’ 열을 뺄까요? 이 열에 넣은 값도 함께 지워집니다.`,()=>{ed.cols.splice(+X.rmcol,1);ed.rows.forEach(r=>delete r[c.k]);draw()});return}
+  if(X.colmv){const [i,d]=X.colmv.split('|').map(Number);[ed.cols[i],ed.cols[i+d]]=[ed.cols[i+d],ed.cols[i]];draw();return}
+  if('addrow' in X){ed.rows.push(blankRow());draw();return}
+  if(X.rmrowx){const r=ed.rows.splice(+X.rmrowx,1)[0];if(orig&&!refsOf(orig).includes(r.img))WC.delImg(r.img);draw();return}
+  if(X.rowmv){const [i,d]=X.rowmv.split('|').map(Number);[ed.rows[i],ed.rows[i+d]]=[ed.rows[i+d],ed.rows[i]];draw();return}
+  if(X.rowdup){const r={...ed.rows[+X.rowdup],id:WC.newId('r')};delete r.img;delete r.draw;ed.rows.splice(+X.rowdup+1,0,r);draw();return}
+  if(X.rmrow){const [i,k]=X.rmrow.split('|');ed.rows[+i][k]='';draw();return}
+  if(X.rmimg){const [k,i]=X.rmimg.split('|');ed[k].splice(+i,1);draw();return}
+  if('rmthumb' in X){ed.thumb='';ed._noimg=true;draw();return}
+  if(X.unpick){const [k,id]=X.unpick.split('|');ed[k]=ed[k].filter(x=>x!==id);draw();return}
+  if(X.paste){const txt=$('#pasteBox').value.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!txt.length){toast('붙여 넣은 내용이 없습니다');return}
+   const rows=txt.map(l=>{const v=l.split('\t'),o={id:WC.newId('r')};ed.cols.forEach((c,i)=>{if(has(v[i]))o[c.k]=v[i].trim()});return o});
+   if(X.paste==='replace')ed.rows=rows;else ed.rows=[...ed.rows.filter(r=>ed.cols.some(c=>has(r[c.k]))),...rows];draw();toast(`${rows.length}줄을 넣었습니다`);return}
+ }
+ /* 분류 */
+ if('addcat' in X){D.cats.push({id:WC.newId('c'),name:'새 대분류',groups:[]});save();draw();return}
+ if(X.addgrp){C(X.addgrp).groups.push({id:WC.newId('g'),name:'새 중분류'});save();draw();return}
+ if(X.cmv){const [i,d]=X.cmv.split('|').map(Number);[D.cats[i],D.cats[i+d]]=[D.cats[i+d],D.cats[i]];save();draw();return}
+ if(X.gmv){const [cid,i,d]=X.gmv.split('|');const g=C(cid).groups,a=+i,b=a+(+d);[g[a],g[b]]=[g[b],g[a]];save();draw();return}
+ if(X.delcat){const c=C(X.delcat);if(D.items.some(p=>p.cat===c.id)){toast('제품이 남아 있는 대분류는 삭제할 수 없습니다. 제품을 먼저 옮기거나 삭제해 주세요.');return}confirmDlg(`‘${esc(c.name)}’을 삭제할까요?`,()=>{D.cats=D.cats.filter(x=>x.id!==c.id);save();draw()});return}
+ if(X.delgrp){const g=G(X.delgrp);if(D.items.some(p=>p.grp===g.id)){toast('제품이 남아 있는 중분류는 삭제할 수 없습니다.');return}confirmDlg(`‘${esc(g.name)}’을 삭제할까요?`,()=>{g.cat.groups.splice(g.cat.groups.findIndex(x=>x.id===g.id),1);save();draw()});return}
+ /* 엑셀 */
+ if('copyhead' in X){try{await navigator.clipboard.writeText(['대분류','중분류','소분류','품명','규격','단위','중량(kg)','도매단가(VAT별도)','상차수량(본/25톤)','운반비예상(본/30만원/25톤)','설치비예상(원/M)','메인표시'].join('\t'));toast('복사했습니다. 엑셀 첫 칸에 붙여 넣으세요.')}catch(e){toast('복사하지 못했습니다')}return}
+ if('impok' in X){applyImport();return}
+ if('impcancel' in X){imp=null;draw();return}
+ /* 문의 */
+ if(X.done){const l=WC.loadInq(),q=l.find(x=>x.id===X.done);q.done=!q.done;WC.saveInq(l);draw();return}
+ if(X.delinq){confirmDlg('이 문의를 삭제할까요?',()=>{WC.saveInq(WC.loadInq().filter(x=>x.id!==X.delinq));draw()});return}
+ if(X.cpinq){try{await navigator.clipboard.writeText($('#iq-'+X.cpinq).textContent);toast('복사했습니다')}catch(e){toast('복사하지 못했습니다')}return}
+ if('rmhero' in X){WC.delImg(SET.heroImg);SET.heroImg='';WC.saveSet(SET);draw();toast('기본 사진으로 되돌렸습니다');return}
+});
+document.addEventListener('compositionend',ev=>{const e=ev.target;if(e.id==='fQ'||e.dataset.pq)e.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('input',ev=>{
+ const e=ev.target,X=e.dataset;
+ if(ev.isComposing&&(e.id==='fQ'||X.pq))return; /* 한글 조합 중에는 다시 그리지 않음 */
+ if(e.id==='fQ'){fQ=e.value;keepFocus(render);hydrate($('#root'));return}
+ if(X.cname){C(X.cname).name=e.value;save();return}
+ if(X.gname){G(X.gname).cat.groups.find(g=>g.id===X.gname).name=e.value;save();return}
+ if(!ed)return;
+ if(X.f&&e.type!=='file'&&e.tagName!=='SELECT')ed[X.f]=e.type==='checkbox'?e.checked:e.value;
+ if(X.cell){const [i,k]=X.cell.split('|');ed.rows[+i][k]=e.value}
+ if(X.col){const [i,k]=X.col.split('|');ed.cols[+i][k]=e.value}
+ if(X.info)ed.info[X.info]=e.value;
+ if(X.pq){X.pq==='related'?relQ=e.value:simQ=e.value;keepFocus(render);hydrate($('#root'))}
+});
+document.addEventListener('change',async ev=>{
+ const e=ev.target,X=e.dataset;
+ if(e.id==='fCat'){fCat=e.value;draw();return}
+ if(X.main){const p=I(X.main);p.main=e.checked;save();toast(e.checked?`‘${p.name}’을 메인화면에 표시합니다`:`‘${p.name}’을 메인화면에서 뺐습니다`);return}
+ if(e.id==='xfile'&&e.files[0]){try{imp=await readExcel(e.files[0]);if(!imp.groups.length){toast('소분류가 있는 줄을 찾지 못했습니다.');imp=null}draw()}catch(x){toast(x.message==='소분류'?'첫 줄에 ‘소분류’ 제목이 필요합니다.':'엑셀을 읽지 못했습니다. 인터넷 연결이나 파일 형식을 확인해 주세요.')}return}
+ if(e.id==='heroUp'&&e.files[0]){try{const ref=await WC.putImg(await WC.shrink(e.files[0],1600));WC.delImg(SET.heroImg);SET.heroImg=ref;WC.saveSet(SET);toast('대표 사진을 바꿨습니다');draw()}catch(x){toast('사진을 읽지 못했습니다')}return}
+ if(!ed)return;
+ if(X.f==='cat'){ed.cat=e.value;ed.grp=C(e.value)?.groups[0]?.id||'';draw();return}
+ if(X.f==='grp'||X.f==='kind'){ed[X.f]=e.value;draw();return}
+ if(e.id==='presetSel'&&e.value){const nc=WC.preset(e.value);confirmDlg('열 구성을 바꿀까요? 같은 종류의 열에 넣은 값은 그대로 남습니다.',()=>{ed.cols=nc;draw()});e.value='';return}
+ if(X.pick){const [k,id]=X.pick.split('|');if(e.checked&&!ed[k].includes(id))ed[k].push(id);draw();return}
+ try{
+  if(X.up&&e.files.length){toast('사진을 올리는 중입니다…');for(const f of e.files)ed[X.up].push(await WC.putImg(await WC.shrink(f,X.up==='draws'?1800:1400)));draw();return}
+  if('upthumb' in X&&e.files[0]){delete ed._noimg;ed.thumb=await WC.putImg(await WC.shrink(e.files[0],800));draw();return}
+  if(X.uprow&&e.files[0]){const [i,k]=X.uprow.split('|');ed.rows[+i][k]=await WC.putImg(await WC.shrink(e.files[0],k==='draw'?1800:1200));draw();return}
+ }catch(x){toast('사진을 읽거나 저장하지 못했습니다')}
+});
+document.addEventListener('submit',async ev=>{
+ ev.preventDefault();const f=ev.target;
+ if(f.id==='loginForm'){const id=$('#lid').value.trim().toLowerCase(),pw=$('#lpw').value;if((await sha(id+':'+pw))===HASH){setAuth(true);draw()}else $('#lerr').textContent='아이디 또는 비밀번호가 맞지 않습니다.';return}
+ if(f.id==='aForm'){
+  if(!ed.name.trim()){$('#aErr').textContent='제품명을 입력해 주세요.';$('[data-f="name"]').focus();return}
+  const e=structuredClone(ed);e.name=e.name.trim();
+  e.cols=e.cols.filter(c=>has(c.label));e.rows=e.rows.filter(r=>e.cols.some(c=>has(r[c.k]))||isRef(r.img)||isRef(r.draw));
+  if(orig){const now=new Set(refsOf(e));refsOf(orig).forEach(r=>now.has(r)||WC.delImg(r))}
+  if(!e.id){e.id=WC.newId('p');D.items.push(e)}else D.items=D.items.map(p=>p.id===e.id?e:p);
+  if(save()){ed=null;orig=null;toast('저장했습니다');location.hash='products'}return}
+ if(f.id==='sForm'){
+  f.querySelectorAll('[data-set]').forEach(i=>SET[i.dataset.set]=i.type==='checkbox'?i.checked:i.value.trim());
+  if(!SET.notifyEmail&&!SET.notifySms){SET.notifyEmail=true;toast('알림 방법이 하나도 없어 이메일 받기를 켜 두었습니다')}
+  if(!has(SET.guideLabel))SET.guideLabel=WC.DEF_SET.guideLabel;
+  if(WC.saveSet(SET)){toast('설정을 저장했습니다');draw()}
+ }
+});
+window.claude?.hot?.snapshot?.(()=>({ed,orig,fCat,fQ}));
+const start=d=>{ed=d?.ed||null;orig=d?.orig||null;fCat=d?.fCat||'';fQ=d?.fQ||'';draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

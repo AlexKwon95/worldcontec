@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월드콘텍 홈페이지 시안</title>
+<meta name="claude:search" content="충남 아산의 콘크리트 제품 제조사 월드콘텍의 반응형 홈페이지 시안입니다. 철근콘크리트, 콘크리트, 스틸, 석재, PE·PVC 제품을 분류별로 둘러보고 견적함에 담아 견적을 문의할 수 있습니다. 네이비와 그린 브랜드 색의 기업 사이트로 나라장터 등록 정보와 별도 관리자 화면이 있습니다. 토목자재 카탈로그 사이트와 비슷합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 60 670 460'%3E%3Crect x='40' y='60' width='670' height='460' rx='90' fill='%230B2238'/%3E%3Cpath fill='%23fff' d='M88 112.5 173 163V341.5L202.5 371 232 341.5V221.5L317.5 171V341L347.5 371 377.3 341.2V163L462 112.5V371.5L370.3 463.2H330L275.5 408.7 221 463.2H178.8L88 372.4Z'/%3E%3Cpath fill='%2300A859' d='M481.8 112.8H586.6L656.7 182.9V245.4H573.7V217.6L553.7 197.6H481.8ZM573.7 330.5H656.7V393L586.5 463.2H452L426.3 437.5 483.7 380.1H554L573.7 360.4Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--navy:#0B2238;--green:#1D56C9;--green2:#1645A3;--brand:#00A859;--bg:light-dark(#fff,#0a1622);--ink:light-dark(#16232f,#e6edf4);--head:light-dark(#0B2238,#f2f6fa);--muted:light-dark(#566676,#9db0c2);--line:light-dark(#dfe6ed,#22374b);--soft:light-dark(#f2f5f8,#0f2133);--card:light-dark(#fff,#0e1d2c);--gt:light-dark(#1D56C9,#8DB6FF);--err:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{color:var(--head);line-height:1.2;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 20px;border-radius:6px;font-size:17px;border:1px solid transparent;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--green);color:#fff}
+.btn:hover{background:var(--green2)}.btn.ghost{background:transparent;color:var(--head);border-color:var(--line)}.btn.ghost:hover{border-color:var(--green);color:var(--gt)}.btn.navy{background:var(--navy);color:#fff}.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;width:100%}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:90px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);white-space:normal}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<style>
+.topbar{background:var(--navy);color:#cfd9e3;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;min-height:34px;align-items:center;flex-wrap:wrap}
+.topbar b{color:#fff}
+header.site{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+header.site>.wrap{display:flex;align-items:center;gap:20px;min-height:76px}
+.logo{display:block;flex:none;line-height:0}
+.logo img{height:52px;width:auto}
+:root[data-theme=dark] .logo .lc{display:none}:root:not([data-theme=dark]) .logo .lw{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lc{display:none}:root:not([data-theme=light]) .logo .lw{display:inline}}
+nav.main{flex:1;display:flex}
+nav.main>ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+nav.main li>a{display:flex;align-items:center;min-height:80px;padding:0 16px;text-decoration:none;font-weight:800;font-size:19px;color:var(--head);white-space:nowrap}
+nav.main li>a:hover,nav.main li.on>a{color:var(--gt)}
+nav.main li.sep{border-left:1px solid var(--line);margin:24px 6px}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--card);border-top:3px solid var(--green);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgb(0 0 0/.08);display:none;max-height:70vh;overflow:auto}
+nav.main li:hover>.mega,nav.main li:focus-within>.mega{display:block}nav.main.hush .mega{display:none!important}
+.mega .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px 24px;padding-block:22px}
+.mega h4{margin:0 0 6px;font-size:16px;font-weight:800}.mega h4 a{color:var(--head);text-decoration:none}.mega h4 a:hover{color:var(--gt)}
+.mega .it a{display:block;font-size:15px;color:var(--muted);text-decoration:none;padding:2px 0}.mega .it a:hover{color:var(--gt)}
+.mega.small .wrap{grid-template-columns:repeat(4,max-content)}
+.hs{display:flex;width:220px;flex:none}
+.hs input{border-radius:6px 0 0 6px;min-height:40px;padding:6px 10px}
+.hs button{border-radius:0 6px 6px 0;min-height:40px;padding:0 12px}
+.qbtn{flex:none}
+.qbtn .n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--navy);font-size:13px;padding:0 6px}
+.menuBtn{display:none;flex:none;width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;color:var(--head)}
+.drawer{display:none;border-top:1px solid var(--line);background:var(--bg);max-height:calc(100vh - 110px);overflow:auto}
+.drawer .wrap{padding-block:14px;display:grid;gap:12px}
+.drawer details{border-bottom:1px solid var(--line);padding-bottom:8px}
+.drawer summary{font-weight:800;color:var(--head);padding:8px 0;cursor:pointer}
+.drawer a{display:inline-block;padding:7px 10px;margin:0 4px 4px 0;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:14px}
+body.nav-open .drawer{display:block}
+@media(max-width:1279px){.hs{display:none}}
+@media(max-width:1023px){nav.main{display:none}.menuBtn{display:inline-grid;place-items:center}.logo{margin-right:auto}.logo img{height:44px}}
+@media(max-width:600px){.topbar .r{display:none}.qbtn .t{display:none}.logo img{height:40px}}
+</style>
+<div class="topbar"><div class="wrap"><span>나라장터 조달등록 · KS 제품인증 · 단체표준 인증업체</span><span class="r">견적 상담 <b class="sTel"></b></span></div></div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="월드콘텍 처음으로"><img class="lc" src="logo.svg" alt="월드콘텍 WORLD CONTEC"><img class="lw" src="logo-white.svg" alt="월드콘텍 WORLD CONTEC"></a>
+    <nav class="main" aria-label="주 메뉴"><ul id="nav"></ul></nav>
+    <form class="hs" id="hsForm" role="search"><input id="hsQ" placeholder="품명 또는 규격 검색" aria-label="제품 검색"><button class="btn" aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+    <a class="btn navy qbtn" href="#quote"><span class="t">견적함</span><span class="n" id="qcount">0</span></a>
+    <button class="menuBtn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+  <div class="drawer" id="drawer"></div>
+</header>
+
+<style>
+main{min-height:60vh}
+.sec{padding:72px 0}.sec.soft{background:var(--soft)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sh .en{color:var(--gt);font-weight:700;font-size:16px;margin:0 0 8px}
+.sh h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+.sh p.d{margin:10px 0 0;color:var(--muted);max-width:62ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1199px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sec{padding:48px 0}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pc:hover{border-color:var(--green)}
+.pc-img{display:block;aspect-ratio:10/7;background:light-dark(#eef1f4,#14283b)}
+.pc-img img,.pc-img svg{width:100%;height:100%;object-fit:cover;display:block}
+.pc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc-cat{margin:0;font-size:13px;color:var(--muted)}
+.pc h3{font-size:19px;font-weight:800}.pc h3 a{text-decoration:none}
+.pc-s{margin:0;font-size:14px;color:var(--muted)}
+.pc-m{margin:0;font-size:14px}.pc-m b{color:var(--gt);font-size:16px}
+.pc-a{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.pc-a .btn{flex:1;padding:0 8px}
+@media(max-width:767px){.pc-b{padding:10px 12px 12px}.pc h3{font-size:15px}.pc-a{flex-direction:column}.pc-s{display:none}}
+.crumb{font-size:14px;color:var(--muted);margin:24px 0 10px}.crumb a{text-decoration:none}.crumb a:hover{color:var(--gt)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:14px;cursor:pointer;color:var(--ink);text-decoration:none}
+.chip:hover{border-color:var(--green)}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gsec{margin-bottom:44px}.gsec h3{font-size:21px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.gsec h3 a{font-size:14px;font-weight:600;color:var(--gt);text-decoration:none}
+.empty{padding:48px 20px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<main id="app"><div class="wrap sec">불러오는 중…</div></main>
+
+<style>
+footer.site{background:var(--navy);color:#b9c6d3;padding:48px 0 36px;font-size:14px}
+footer .fg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer a{color:#dbe4ec;text-decoration:none}footer a:hover{color:#fff}
+footer p{margin:0 0 4px}
+footer .flogo{height:56px;width:auto;margin:0 0 14px -10px;display:block}
+footer .copy{border-top:1px solid #23405c;margin-top:32px;padding-top:18px}
+@media(max-width:767px){footer .fg{grid-template-columns:1fr}}
+</style>
+<footer class="site"><div class="wrap" id="foot"></div></footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<style>
+.hero{background:light-dark(linear-gradient(180deg,#F4F8FD,#E8F0FA),#0c1c2c);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border:56px solid #1D56C9;transform:rotate(45deg);opacity:.06}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:center;padding-top:56px;padding-bottom:40px;position:relative;z-index:1}
+.hero .en{color:var(--gt);font-weight:700;font-size:17px;margin:0 0 14px}
+.hero h1{color:var(--head);font-size:clamp(34px,4.8vw,54px);line-height:1.15;font-weight:800}
+.hero p.d{color:var(--muted);font-size:18px;max-width:46ch;margin:18px 0 26px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn.ghost{background:var(--card)}
+.himg img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgb(11 34 56/.12))}
+.hsearch{position:relative;z-index:1;padding-bottom:36px}.hero .hsearch .wrap{display:block;padding-top:0;padding-bottom:0}
+.hsearch form{display:flex;gap:10px;padding:20px 24px;align-items:center;flex-wrap:wrap;background:var(--card);border:2px solid var(--navy);border-radius:12px;box-shadow:0 8px 24px rgb(11 34 56/.08)}
+.hsearch label{font-weight:800;font-size:19px;color:var(--head);flex:none}
+.hsearch input{flex:1;min-width:200px;min-height:52px;font-size:18px}
+.hsearch .tags{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.hsearch .tags b{font-size:15px;color:var(--muted);font-weight:600;align-self:center}.hsearch .tags a{color:var(--ink);font-size:15px;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:4px 12px;background:var(--soft)}
+.hsearch .tags a:hover{color:var(--gt);border-color:var(--green)}
+@media(max-width:899px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.himg{max-width:560px;margin:0 auto}}
+.quick{padding:40px 0 8px}
+.qm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.qm a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 8px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;text-align:center;font-weight:800;font-size:17px;color:var(--head)}
+.qm a:hover{border-color:var(--green);box-shadow:0 6px 18px rgb(29 86 201/.12)}
+.qm i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:light-dark(#EAF1FC,#16304f);color:var(--gt)}
+.qm svg{width:30px;height:30px}
+.qm small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:-6px}
+@media(max-width:1023px){.qm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.qm{gap:8px}.qm a{font-size:15px;padding:14px 4px}.qm i{width:50px;height:50px}.qm svg{width:26px;height:26px}.qm small{display:none}}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cert{background:var(--card);border:1px solid light-dark(#e6ebf1,#22374b);border-radius:12px;padding:22px;text-align:center;box-shadow:0 2px 4px rgb(11 34 56/.04),0 6px 16px rgb(11 34 56/.07)}
+.cert .lg{background:#fff;border-radius:10px;height:130px;display:grid;place-items:center;padding:18px;margin-bottom:16px;border:1px solid #eef1f5}
+.cert .lg img{max-width:100%;max-height:94px;width:auto;height:auto}
+.cert h3{font-size:20px;margin-bottom:6px}.cert p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:767px){.certs{grid-template-columns:1fr;gap:12px}.cert{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;text-align:left;align-items:center;padding:14px}.cert .lg{grid-row:span 2;height:80px;margin:0;padding:10px}.cert .lg img{max-height:58px}.cert h3{font-size:17px;margin:0;align-self:end}.cert p{font-size:14px;align-self:start}}
+.nara{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px}
+.nara .lg{background:#fff;border-radius:10px;padding:18px;display:grid;place-items:center;border:1px solid #e5e9ee}
+.nara .lg img{width:100%;max-width:240px;height:auto}
+.nara h3{font-size:22px;margin-bottom:8px}.nara p{margin:0 0 14px;color:var(--muted)}
+.nara table{width:100%;border-collapse:collapse;font-size:15px}
+.nara th,.nara td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.nara th{background:var(--soft);color:var(--head)}
+.nara .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--green);border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+@media(max-width:899px){.nara{grid-template-columns:1fr;padding:20px;gap:20px}.nara .lg{max-width:300px}}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tile:hover{border-color:var(--green)}
+.tile>a{text-decoration:none}
+.tile svg{width:100%;height:auto;display:block;aspect-ratio:10/7}
+.tile .b{padding:14px 16px 16px}
+.tile h3{font-size:20px;margin-bottom:8px}
+.tile ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted);display:grid;gap:2px}
+.tile ul a{text-decoration:none}.tile ul a:hover{color:var(--gt)}
+@media(max-width:1199px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile h3{font-size:17px}}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about p{color:var(--muted);margin:0 0 12px;max-width:60ch}
+.pts{display:grid;gap:14px}
+.pt{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.pt i{width:48px;height:48px;display:grid;place-items:center;background:var(--navy);color:#fff;font-style:normal;font-weight:800;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.pt h3{font-size:17px;margin-bottom:4px}.pt p{margin:0;font-size:15px}
+@media(max-width:899px){.about{grid-template-columns:1fr;gap:28px}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.step{padding:22px 22px 22px 0;border-top:4px solid var(--line)}
+.step.on{border-top-color:var(--green)}
+.step b{display:block;color:var(--gt);font-size:14px;margin:12px 0 6px}
+.step h3{font-size:19px;margin-bottom:6px}.step p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:767px){.steps{grid-template-columns:1fr}.step{padding:16px 0 16px 16px;border-top-width:0;border-left:4px solid var(--line)}.step.on{border-left-color:var(--green)}}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 4px;font-weight:700;color:var(--head);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--gt);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 4px 18px;color:var(--muted)}
+.band{background:var(--navy);color:#fff}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:36px}
+.band h2{color:#fff;font-size:clamp(22px,3vw,30px)}
+.band p{margin:6px 0 0;color:#c9d6e2;font-size:18px}
+.band .btn{background:#fff;color:var(--navy)}.band .btn:hover{background:#e8f0fa}.band .btn.navy{background:var(--green);color:#fff}
+</style>
+
+<style>
+.pv{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;margin-bottom:40px}
+.gal .mainimg{aspect-ratio:10/7;border-radius:10px;overflow:hidden;background:light-dark(#eef1f4,#14283b);border:1px solid var(--line)}
+.gal .mainimg img,.gal .mainimg svg{width:100%;height:100%;object-fit:cover;display:block}
+.pinfo .cat{color:var(--muted);font-size:14px;margin:0 0 6px}
+.pinfo h1{font-size:clamp(28px,3.4vw,40px)}
+.pinfo .sum{color:var(--muted);margin:10px 0 0}
+.pinfo .fp{font-size:26px;font-weight:800;color:var(--gt);margin:16px 0 0}.pinfo .fp small{font-size:14px;color:var(--muted);font-weight:500}
+.obox{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--soft);display:grid;gap:12px}
+.obox label{font-size:14px;font-weight:700;color:var(--head);display:grid;gap:6px}
+.obox .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.obox .tel{font-size:14px;color:var(--muted);margin:0}.obox .tel b{color:var(--head)}
+@media(max-width:899px){.pv{grid-template-columns:1fr;gap:24px}}
+.blk{margin:0 0 44px}
+.blk h2{font-size:22px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--navy)}
+:root[data-theme=dark] .blk h2{border-bottom-color:var(--green)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{background:var(--soft);color:var(--head);font-weight:700;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t .num{text-align:right;white-space:nowrap}table.t td.pr{color:var(--gt);font-weight:700}
+@media(min-width:601px) and (max-width:1199px){table.t th:first-child,table.t td:first-child{position:sticky;left:0;background:var(--card);z-index:1}table.t th:first-child{background:var(--soft)}}
+.detail{white-space:pre-line;max-width:75ch}
+.files{display:flex;gap:10px;flex-wrap:wrap}
+.draw{max-width:900px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:14px}.draw img{width:100%;height:auto;display:block}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+dialog{border:0;border-radius:12px;padding:0;max-width:min(540px,calc(100% - 32px));width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.3)}
+dialog::backdrop{background:rgb(5 15 25/.55)}
+.dl{padding:24px;display:grid;gap:14px}
+.dl h3{font-size:20px}
+.dl pre{background:var(--soft);border-radius:8px;padding:14px;margin:0;white-space:pre-wrap;font:inherit;font-size:15px}
+.dl .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.dl p{margin:0;font-size:14px;color:var(--muted)}
+.dl label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--head)}
+.ql{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+@media(max-width:1023px){.ql{grid-template-columns:1fr}}
+.qi input,.qi select{min-height:40px;padding:6px 10px}.qi .qty{width:90px}
+.form{display:grid;gap:14px;padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--head)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.req{color:var(--gt)}
+.chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;color:var(--ink)!important}
+.chk input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none}
+.err{color:var(--err);font-size:14px;margin:0;min-height:1em}
+.x{width:44px;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;color:var(--muted);font-size:18px}
+.done{border:2px solid var(--green);border-radius:10px;padding:22px;display:grid;gap:12px;background:var(--card)}
+.done pre{background:var(--soft);border-radius:8px;padding:14px;margin:0;white-space:pre-wrap;font:inherit;font-size:15px}
+</style>
+
+<style>
+/* 분류 페이지 (케이토목 구성) */
+.sib{background:var(--soft);border-radius:14px;padding:22px 20px;display:flex;gap:18px;overflow-x:auto;margin:0 0 20px}
+.sib a{flex:none;width:118px;display:grid;justify-items:center;gap:8px;text-decoration:none;text-align:center;font-size:15px;color:var(--ink);overflow-wrap:anywhere;word-break:keep-all;line-height:1.35}
+.sib .c{width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--card);border:3px solid transparent;display:grid;place-items:center}
+.sib .c img,.sib .c svg{width:100%;height:100%;object-fit:cover}
+.sib a.on .c{border-color:var(--green)}.sib a.on{font-weight:800;color:var(--gt)}
+.sib a:hover .c{border-color:var(--line)}
+.ihead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0 18px}
+.ihead .hi{width:260px;aspect-ratio:10/7;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;padding:0;cursor:zoom-in;flex:none}.ihead .hi img,.ihead .hi svg{width:100%;height:100%;object-fit:contain;display:block}@media(max-width:600px){.ihead .hi{width:100%}}
+.ihead h1{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.ihead p{margin:6px 0 0;color:var(--muted)}
+.ihead .fp{color:var(--gt);font-weight:800;font-size:22px;margin:0}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 24px}
+.rel>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.rel h3{font-size:16px;background:var(--soft);border-radius:6px;padding:8px 12px;margin:0 0 10px}
+.rel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}
+.rel li a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px}
+.rel li a:hover{color:var(--gt)}
+.rel .ic{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;background:var(--soft);border:1px solid var(--line)}
+.rel .ic img,.rel .ic svg{width:100%;height:100%;object-fit:cover}
+@media(max-width:899px){.rel{grid-template-columns:1fr}.rel ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.tbar .sp{flex:1}
+table.ptab{width:100%;border-collapse:collapse;font-size:16px;border-top:2px solid var(--navy)}
+table.ptab th{background:var(--soft);color:var(--head);font-weight:800;text-align:center;padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+table.ptab th small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+table.ptab tr.nt th{background:var(--card);font-weight:500;font-size:13px;color:var(--muted);border-bottom:2px solid var(--navy)}
+table.ptab td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+table.ptab td.l{text-align:left}table.ptab td.s{font-weight:700;text-align:left}
+table.ptab td.m{text-align:right;white-space:nowrap}table.ptab td.pr{color:var(--err);font-weight:800}
+table.ptab tr:hover td{background:light-dark(#f7faff,#102338)}
+table.ptab input[type=checkbox]{width:22px;height:22px;min-height:22px}
+.picb{border:1px solid var(--line);background:var(--card);border-radius:6px;width:58px;height:42px;padding:0;cursor:pointer;overflow:hidden}
+.picb img,.picb svg{width:100%;height:100%;object-fit:cover;display:block}
+.emptyt{border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--muted)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--navy)}
+.info div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line)}
+.info b{background:var(--soft);padding:12px 14px;color:var(--head)}.info span{padding:12px 14px;white-space:pre-line}
+@media(max-width:767px){.info{grid-template-columns:1fr}}
+.gal2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gal2 button{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;aspect-ratio:4/3}
+.gal2 img{width:100%;height:100%;object-fit:cover;display:block}
+.gal2.dw button{aspect-ratio:auto}.gal2.dw img{object-fit:contain;height:auto}
+@media(max-width:600px){.gal2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 상세 팝업 */
+dialog.big{max-width:min(1160px,calc(100% - 24px))}
+.pop{padding:20px 22px 22px;display:grid;gap:14px}
+.pop .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop .hd h3{font-size:20px;flex:1}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip figure{margin:0;flex:none;scroll-snap-align:start;display:grid;gap:6px}
+.strip img,.strip svg{height:300px;width:auto;max-width:80vw;border-radius:8px;border:1px solid var(--line);background:#fff;display:block}
+.strip figcaption{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.strip img,.strip svg{height:210px}}
+.lb img{max-width:100%;max-height:80vh;display:block;margin:0 auto;background:#fff}
+/* 전체 제품 타일 (케이토목 메인 구성) */
+.ttab{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;border-bottom:2px solid var(--navy)}
+.ttab button{font:inherit;font-weight:800;font-size:17px;padding:12px 20px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--card);color:var(--muted);cursor:pointer;margin-bottom:-2px}
+.ttab button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ig{display:grid;gap:16px;padding:4px 2px 8px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.ic2{display:flex;flex-direction:column;background:var(--card);border:1px solid light-dark(#e6ebf1,#22374b);border-radius:12px;overflow:hidden;text-decoration:none;position:relative;box-shadow:0 2px 4px rgb(11 34 56/.04),0 6px 16px rgb(11 34 56/.07);transition:box-shadow .2s,transform .2s,border-color .2s}
+.ic2:hover{border-color:var(--green);box-shadow:0 4px 8px rgb(29 86 201/.06),0 12px 28px rgb(29 86 201/.14);transform:translateY(-2px)}
+.ic2 .im{aspect-ratio:10/7;background:light-dark(#eef1f4,#14283b)}.ic2 .im img,.ic2 .im svg{width:100%;height:100%;object-fit:cover;display:block}
+.ic2 .tx{padding:10px 12px 12px;display:grid;gap:2px}
+.ic2 b{font-size:16px;color:var(--head);line-height:1.3}
+.ic2 small{font-size:13px;color:var(--muted)}.ic2 em{font-style:normal;color:var(--err);font-weight:800;font-size:14px}
+.ic2 .no{position:absolute;top:8px;left:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px}
+@media(max-width:1199px){.ig{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ig.feat{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+@media(max-width:600px){.ig,.ig.feat{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ic2 .tx{padding:6px 6px 8px}.ic2 b{font-size:13px;line-height:1.25;word-break:break-all}.ic2 small{font-size:11px}.ic2 em{font-size:12px}.ic2 .no{font-size:10px;top:4px;left:4px;padding:0 4px}}
+.srch h3{font-size:19px;margin:28px 0 10px;display:flex;justify-content:space-between;gap:10px}.srch h3 a{color:var(--head)}
+</style>
+
+<script src="common.js"></script>
+<script>
+{
+const {esc,has,num,won,okUrl,fmtCell,isMoney,pic,hydrate,art,thumb,isRef}=WC;
+const $=s=>document.querySelector(s);
+let D=WC.loadData(),SET=WC.loadSet(),quote=WC.store.get('wc3-quote',[]);
+let drafts={},searchQ='',sent=null,homeTab='',sel=new Set();
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+WC.onWarn(toast);
+const saveQ=()=>{WC.store.set('wc3-quote',quote);$('#qcount').textContent=quote.length};
+const I=id=>D.items.find(p=>p.id===id);
+const C=id=>D.cats.find(c=>c.id===id);
+const G=id=>{for(const c of D.cats){const g=c.groups.find(g=>g.id===id);if(g)return {...g,cat:c}}return null};
+const inGrp=gid=>D.items.filter(p=>p.grp===gid);
+const catLabel=p=>[C(p.cat)?.name,G(p.grp)?.name].filter(has).map(esc).join(' · ');
+const rowsOf=it=>(it.rows||[]).filter(r=>it.cols.some(c=>has(r[c.k])));
+const visCols=it=>{const rs=rowsOf(it);return it.cols.filter(c=>rs.some(r=>has(r[c.k])))};
+const rowName=(it,r)=>has(r.name)?r.name:it.name;
+const unitOf=r=>r.unit||'';
+
+/* 카드·타일 */
+function tile(it,i){
+ const fp=WC.fromPrice(it),n=rowsOf(it).length;
+ return `<a class="ic2" href="#item-${esc(it.id)}">${i!=null?`<span class="no">${i+1}</span>`:''}<span class="im">${thumb(it)}</span><span class="tx"><b>${esc(it.name)}</b>${n?`<small>규격 ${n}종</small>`:''}${fp?`<em>${fp} 부터~</em>`:''}</span></a>`;
+}
+const FAQ=[
+ ['표시된 단가에 운반비가 포함되나요?','단가는 공장 상차도 기준입니다. 운반비는 현장 위치와 수량, 차량 종류에 따라 달라서 견적을 드릴 때 함께 안내합니다.'],
+ ['최소 주문 수량이 있나요?','품목마다 다릅니다. 견적함에 필요한 수량을 적어 보내 주시면 차량 단위에 맞춰 안내합니다.'],
+ ['도면이나 시방 자료를 받을 수 있나요?','제품 페이지의 사진(도면) 칸을 누르면 사진, 도면, 시공사진을 볼 수 있습니다. 없는 자료는 문의할 때 요청사항에 적어 주세요.'],
+ ['규격표에 없는 제품도 만들 수 있나요?','현장 조건에 맞춘 제작이 가능한지 검토한 뒤 안내합니다. 도면이나 필요한 치수를 함께 알려 주시면 빠릅니다.'],
+ ['견적을 받으려면 무엇을 적어야 하나요?','제품과 규격, 수량, 현장 주소, 납품 희망일을 적어 주세요. 연락처는 휴대폰 번호나 이메일 중 하나만 있어도 됩니다.'],
+ ['관공서 납품도 가능한가요?','월드콘텍은 나라장터(국가종합전자조달) 경쟁입찰참가자격 등록업체이며, 콘크리트맨홀블록·철근콘크리트벤치플룸관·철근콘크리트용배수로관은 직접생산 확인을 받은 품목입니다.'],
+ ['결제와 세금계산서는 어떻게 하나요?','견적이 확정되면 결제 방법과 세금계산서 발행 일정을 함께 안내합니다.']
+];
+const faqHtml=l=>`<div class="faq">${l.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+const STEPS=[['제품 확인','제품 페이지에서 규격과 단가, 도면을 확인합니다.'],['견적함에 담기','필요한 규격을 골라 견적함에 담습니다.'],['견적 문의','연락처와 현장 정보를 적어 한 번에 문의합니다.'],['상담 후 납품','담당자가 운반비까지 포함한 견적을 안내하고 출고합니다.']];
+const stepsHtml=()=>`<div class="steps">${STEPS.map(([h,d],i)=>`<div class="step ${i===0?'on':''}"><b>${i+1}단계</b><h3>${h}</h3><p>${d}</p></div>`).join('')}</div>`;
+const band=()=>`<section class="band"><div class="wrap"><div><h2>필요한 제품을 담아 한 번에 문의하세요</h2><p>전화 ${esc(SET.tel)}${has(SET.hours)?' · '+esc(SET.hours):''}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn navy" href="#quote">견적함 보기</a><a class="btn" href="tel:${esc(SET.tel)}">전화 상담</a></div></div></section>`;
+const certs=()=>String(SET.certs||'').split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(r=>has(r[0]));
+
+/* 메뉴 */
+const GUIDE=()=>[['guide','주문안내'],['quote','견적문의'],['location','오시는 길'],['faq','자주 묻는 질문']];
+function renderNav(){
+ const h=location.hash.slice(1),cur=h.startsWith('cat-')?h.slice(4):h.startsWith('grp-')?G(h.slice(4))?.cat.id:h.startsWith('item-')?I(h.slice(5))?.cat:'';
+ $('#nav').innerHTML=D.cats.map(c=>`<li class="${cur===c.id?'on':''}"><a href="#cat-${esc(c.id)}">${esc(c.name)}</a><div class="mega"><div class="wrap">${c.groups.map(g=>`<div><h4><a href="#grp-${esc(g.id)}">${esc(g.name)}</a></h4><div class="it">${inGrp(g.id).map(p=>`<a href="#item-${esc(p.id)}">${esc(p.name)}</a>`).join('')}</div></div>`).join('')}</div></div></li>`).join('')
+  +`<li class="sep" aria-hidden="true"></li><li class="${GUIDE().some(g=>g[0]===h)?'on':''}"><a href="#guide">${esc(SET.guideLabel)} ▾</a><div class="mega small"><div class="wrap">${GUIDE().map(([k,t])=>`<h4><a href="#${k}">${t}</a></h4>`).join('')}</div></div></li>`;
+ $('#drawer').innerHTML=`<div class="wrap"><form id="dsForm" style="display:flex;gap:8px"><input id="dsQ" placeholder="품명 또는 규격 검색" aria-label="제품 검색"><button class="btn">검색</button></form>${D.cats.map(c=>`<details><summary>${esc(c.name)}</summary><a href="#cat-${esc(c.id)}">전체 보기</a>${c.groups.map(g=>`<a href="#grp-${esc(g.id)}">${esc(g.name)}</a>`).join('')}</details>`).join('')}<div>${GUIDE().map(([k,t])=>`<a href="#${k}">${t}</a>`).join('')}</div></div>`;
+ document.querySelectorAll('.sTel').forEach(e=>e.textContent=SET.tel);
+}
+function renderFoot(){
+ const S=SET,line=(k,v)=>has(v)?`<p>${k} ${esc(v)}</p>`:'';
+ $('#foot').innerHTML=`<div class="fg"><div><img class="flogo" src="logo-white.svg" alt="월드콘텍 WORLD CONTEC">${line('상호',S.company)}${line('대표',S.ceo)}${line('사업자등록번호',S.bizno)}${line('주소',S.addr)}</div>
+ <div><h4>견적 상담</h4>${line('전화',S.tel)}${line('팩스',S.fax)}${line('담당자',S.mobile)}${line('이메일',S.email)}${line('운영 시간',S.hours)}</div>
+ <div><h4>바로가기</h4><p>${GUIDE().map(([k,t])=>`<a href="#${k}">${t}</a>`).join(' · ')}</p><p><a href="admin.html">관리자</a></p></div></div>
+ <p class="copy">© ${esc(S.company)}. 표시 단가는 부가세·운반비 별도이며, 현장과 수량에 따라 달라질 수 있습니다.</p>`;
+}
+
+/* 홈 */
+const ICO={grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+ badge:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
+ map:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
+const ico=k=>`<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg></i>`;
+function quick(){
+ const L=[['grid','전체 제품','#cat-'+(D.cats[0]?.id||''),'분류별 보기'],['clip','견적함','#quote','담은 제품 문의'],['badge','인증·등록','#procure','나라장터·KS·단체표준'],['book','주문안내','#guide','주문 절차'],['help','자주 묻는 질문','#faq','문의 전 확인'],['map','오시는 길','#location','공장 위치'],['phone','전화 상담','tel:'+SET.tel,SET.tel],['mail','이메일 문의','mailto:'+SET.email,'담당자 메일']];
+ return `<section class="quick"><div class="wrap"><nav class="qm" aria-label="바로가기">${L.map(([k,t,h,d])=>`<a href="${esc(h)}">${ico(k)}<span>${t}</span><small>${esc(d)}</small></a>`).join('')}</nav></div></section>`;
+}
+const CERTS=[['nara.svg','나라장터 국가종합전자조달','나라장터 조달등록업체','조달청 경쟁입찰참가자격 등록'],['ks.svg','KS 한국산업표준','KS 제품인증','한국산업표준(KS) 인증 제품 생산'],['sps.svg','SPS 단체표준','단체표준 인증','단체표준(SPS) 인증 제품 생산']];
+function naraBox(){return `<div class="certs">${CERTS.map(([f,alt,t,d])=>`<div class="cert"><div class="lg"><img src="${f}" alt="${alt}"></div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`}
+function allTiles(){
+ const cid=C(homeTab)?homeTab:D.cats[0]?.id;const list=D.items.filter(p=>p.cat===cid);
+ return `<div class="ttab" role="tablist">${D.cats.map(c=>`<button role="tab" aria-selected="${c.id===cid}" class="${c.id===cid?'on':''}" data-tab="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div><div class="ig">${list.map((p,i)=>tile(p,i)).join('')}</div>`;
+}
+function pageHome(){
+ const feat=D.items.filter(p=>p.main);
+ const tags=feat.slice(0,6).map(p=>`<a href="#item-${esc(p.id)}">${esc(p.name)}</a>`).join('');
+ const hero=WC.isRef(SET.heroImg)||/^data:image\//.test(SET.heroImg||'')?SET.heroImg:'hero.webp';
+ return `<section class="hero"><div class="wrap"><div><p class="en">Construction &amp; civil materials</p><h1>만드는 회사가<br>직접 납품하는<br>건설·토목 자재</h1>
+ <p class="d">맨홀·수로관·옹벽블록 같은 콘크리트 제품부터 스틸·석재·PE관까지, 현장 규격에 맞춰 공급합니다. 필요한 제품을 견적함에 담아 한 번에 문의하세요.</p>
+ <div class="cta"><a class="btn" href="#cat-${esc(D.cats[0]?.id||'')}">제품 둘러보기</a><a class="btn ghost" href="#quote">견적함 보기</a></div></div><div class="himg">${/^data:image\//.test(hero)?`<img src="${esc(hero)}" alt="월드콘텍 공급 제품">`:pic(hero,'맨홀, 수로관, 경계석, PE관, 그레이팅 등 월드콘텍 공급 제품')}</div></div>
+ <div class="hsearch"><div class="wrap"><form id="heroSearch" role="search"><label for="heroQ">제품 찾기</label><input id="heroQ" placeholder="품명과 규격 사이를 띄어 검색하세요. 예: 수로관 300"><button class="btn">검색</button><div class="tags"><b>주요 제품</b>${tags}</div></form></div></div></section>
+ ${quick()}
+ <section class="sec"><div class="wrap"><div class="sh"><div><p class="en">Featured products</p><h2>주요 제품</h2></div><a class="btn ghost" href="#cat-${esc(D.cats[0]?.id||'')}">전체 제품</a></div>
+ ${feat.length?`<div class="ig feat">${feat.map(p=>tile(p)).join('')}</div>`:`<div class="empty">메인화면에 표시할 제품이 없습니다.</div>`}</div></section>
+ <section class="sec soft"><div class="wrap"><div class="sh"><div><p class="en">Certified quality</p><h2>타협 없는 품질의 기준,<br>나라장터 등록부터 KS·단체표준인증까지 모두 갖췄습니다.</h2></div></div>${naraBox()}</div></section>
+ <section class="sec"><div class="wrap"><div class="sh"><div><p class="en">All products</p><h2>전체 제품</h2><p class="d">분류를 누르면 해당 제품을 모두 볼 수 있습니다. 제품을 누르면 규격별 단가표가 나옵니다.</p></div></div><div id="allTiles">${allTiles()}</div></div></section>
+ <section class="sec soft"><div class="wrap about"><div><div class="sh" style="margin-bottom:18px"><div><p class="en">About World Contec</p><h2>신뢰와 믿음을 생각하는 기업,<br>월드콘텍입니다.</h2></div></div>
+ <p>저희 월드콘텍을 아껴주시고 성원해 주시는 고객 여러분께 진심으로 감사드립니다.</p>
+ <p>건설현장과 기초공사에 필요한 맨홀, 흄관, 플륨관, 보도블럭, 경계석, 측구 수로관, 스틸 그레이팅 등 토목자재를 생산·판매합니다. 우수한 품질과 적정한 가격, 신속한 공급으로 현장이 원하는 자재를 전하기 위해 노력하겠습니다.</p></div>
+ <div class="pts"><div class="pt"><i>1</i><div><h3>직접 생산</h3><p>맨홀블록, 벤치플룸관, 배수로관은 나라장터 직접생산 확인을 받은 품목입니다.</p></div></div>
+ <div class="pt"><i>2</i><div><h3>규격·단가·도면 공개</h3><p>제품별 규격과 중량, 상차 수량, 단가와 도면을 제품 페이지에서 확인합니다.</p></div></div>
+ <div class="pt"><i>3</i><div><h3>현장 맞춤 견적</h3><p>현장 위치와 수량에 맞춰 운반비까지 포함한 견적을 안내합니다.</p></div></div></div></div></section>
+ <section class="sec"><div class="wrap"><div class="sh"><div><p class="en">How to order</p><h2>주문은 이렇게 진행됩니다</h2></div><a class="btn ghost" href="#guide">주문안내 자세히</a></div>${stepsHtml()}</div></section>
+ <section class="sec soft"><div class="wrap"><div class="sh"><div><p class="en">Before you ask</p><h2>문의 전 확인하세요</h2></div><a class="btn ghost" href="#faq">전체 보기</a></div>${faqHtml(FAQ.slice(0,4))}</div></section>${band()}`;
+}
+
+/* 대분류·중분류 */
+function pageCat(id){
+ const c=C(id);if(!c)return notFound();
+ return `<div class="wrap"><p class="crumb"><a href="#home">홈</a> › ${esc(c.name)}</p><div class="sh"><div><h2>${esc(c.name)}</h2><p class="d">${c.groups.length}개 분류 · 제품 ${D.items.filter(p=>p.cat===id).length}종</p></div></div>
+ <div class="chips">${c.groups.map(g=>`<a class="chip" href="#grp-${esc(g.id)}">${esc(g.name)}</a>`).join('')}</div>
+ ${c.groups.map(g=>{const l=inGrp(g.id);return l.length?`<section class="gsec"><h3>${esc(g.name)}<a href="#grp-${esc(g.id)}">${l.length}종 보기</a></h3><div class="ig">${l.map(p=>tile(p)).join('')}</div></section>`:''}).join('')}<div style="height:40px"></div></div>${band()}`;
+}
+function pageGrp(id){
+ const g=G(id);if(!g)return notFound();const l=inGrp(id);
+ return `<div class="wrap"><p class="crumb"><a href="#home">홈</a> › <a href="#cat-${esc(g.cat.id)}">${esc(g.cat.name)}</a> › ${esc(g.name)}</p><div class="sh"><div><h2>${esc(g.name)}</h2><p class="d">제품 ${l.length}종</p></div></div>
+ <div class="chips">${g.cat.groups.map(x=>`<a class="chip ${x.id===id?'on':''}" href="#grp-${esc(x.id)}">${esc(x.name)}</a>`).join('')}</div>
+ ${l.length?`<div class="ig">${l.map(p=>tile(p)).join('')}</div>`:'<div class="empty">등록된 제품이 없습니다.</div>'}<div style="height:72px"></div></div>${band()}`;
+}
+
+/* 소분류(제품) 페이지 — 케이토목 구성 */
+const hasMedia=(it,r)=>isRef(r?.img)||isRef(r?.draw)||it.photos.some(isRef)||it.draws.some(isRef)||it.site.some(isRef);
+function specTable(it){
+ const rs=rowsOf(it);if(!rs.length)return `<div class="emptyt">이 제품의 규격·단가표를 준비하고 있습니다. 필요한 규격을 견적 문의로 보내 주시면 안내해 드립니다.<br><br><button class="btn" data-addq="${esc(it.id)}|">견적함에 담기</button></div>`;
+ const cols=visCols(it),media=rs.some(r=>hasMedia(it,r))||okUrl(it.drawing)||okUrl(it.priceRef),notes=cols.some(c=>has(c.note));
+ const cls=c=>c.k==='spec'?'s':c.k==='name'||c.k==='memo'?'l':isMoney(c)||['weight','load'].includes(c.k)||/^c\d/.test(c.k)?'m':'';
+ const lab=c=>{const m=c.label.match(/^([^(]+)(\(.+\))$/);return m?`${esc(m[1])}<small>${esc(m[2])}</small>`:esc(c.label)};
+ return `<div class="tbar"><b>규격 ${rs.length}종</b><span class="sp"></span><button class="btn sm" data-addsel="${esc(it.id)}">선택 규격 견적추가</button><button class="btn sm navy" data-one="${esc(it.id)}">${SET.smsButton?'문자보내기':'이 제품 문의'}</button></div>
+ <div class="scroll"><table class="ptab stack"><thead><tr><th><input type="checkbox" data-selall="${esc(it.id)}" aria-label="전체 선택"></th><th>번호</th>${cols.map(c=>`<th>${lab(c)}</th>`).join('')}${media?'<th>사진<small>(도면)</small></th>':''}<th>견적</th></tr>
+ ${notes?`<tr class="nt"><th></th><th></th>${cols.map(c=>`<th>${esc(c.note||'')}</th>`).join('')}${media?`<th>${okUrl(it.drawing)?`<a href="${esc(it.drawing.trim())}" target="_blank" rel="noopener">도면보기</a>`:''}${okUrl(it.priceRef)?` <a href="${esc(it.priceRef.trim())}" target="_blank" rel="noopener">물가정보</a>`:''}</th>`:''}<th></th></tr>`:''}</thead><tbody>
+ ${rs.map((r,i)=>`<tr><td><input type="checkbox" data-sel="${esc(it.id)}|${esc(r.id)}" ${sel.has(it.id+'|'+r.id)?'checked':''} aria-label="${i+1}번 선택"></td><td>${i+1}</td>${cols.map(c=>`<td class="${cls(c)} ${c.k==='price'?'pr':''}">${c.k==='name'?esc(rowName(it,r)):fmtCell(c,r[c.k])}</td>`).join('')}${media?`<td>${hasMedia(it,r)?`<button class="picb" data-pop="${esc(it.id)}|${esc(r.id)}" aria-label="${i+1}번 사진·도면 보기">${isRef(r.img)?pic(r.img,''):isRef(it.photos[0])?pic(it.photos[0],''):art(it.kind,'')}</button>`:''}</td>`:''}<td><button class="btn sm ghost" data-addq="${esc(it.id)}|${esc(r.id)}">담기</button></td></tr>`).join('')}
+ </tbody></table></div>${cols.some(c=>c.k==='price')?'<p class="note">단가는 부가세·운반비 별도입니다.</p>':''}${has(it.note)?`<p class="note">${esc(it.note)}</p>`:''}`;
+}
+const INFO=[['use','용도'],['material','소재'],['place','설치장소'],['method','시공방법']];
+function pageItem(id){
+ const it=I(id);if(!it)return notFound();
+ const c=C(it.cat),g=G(it.grp),sib=inGrp(it.grp),fp=WC.fromPrice(it);
+ const rel=(it.related||[]).map(I).filter(Boolean),sim=(it.similar||[]).map(I).filter(Boolean);
+ const li=l=>`<ul>${l.map(p=>`<li><a href="#item-${esc(p.id)}"><span class="ic">${thumb(p)}</span>${esc(p.name)}</a></li>`).join('')}</ul>`;
+ const info=INFO.filter(([k])=>has(it.info?.[k]));
+ const gal=(arr,t,cls='')=>{const a=arr.filter(isRef);return a.length?`<section class="blk"><h2>${t}</h2><div class="gal2 ${cls}">${a.map((r,i)=>`<button data-lb="${esc(r)}" aria-label="${t} ${i+1} 크게 보기">${pic(r,`${it.name} ${t} ${i+1}`)}</button>`).join('')}</div></section>`:''};
+ return `<div class="wrap"><p class="crumb"><a href="#home">홈</a> › ${c?`<a href="#cat-${esc(c.id)}">${esc(c.name)}</a>`:''}${g?` › <a href="#grp-${esc(g.id)}">${esc(g.name)}</a>`:''} › ${esc(it.name)}</p>
+ ${sib.length>1?`<nav class="sib" aria-label="${esc(g?.name||'')} 제품">${sib.map(p=>`<a href="#item-${esc(p.id)}" class="${p.id===id?'on':''}" ${p.id===id?'aria-current="page"':''}><span class="c">${thumb(p)}</span>${esc(p.name)}</a>`).join('')}</nav>`:''}
+ <div class="ihead"><button class="hi" data-lbi="${esc(it.id)}" aria-label="${esc(it.name)} 사진 크게 보기">${thumb(it)}</button><div style="flex:1"><h1>${esc(it.name)}</h1>${has(it.summary)?`<p>${esc(it.summary)}</p>`:''}</div>${fp?`<p class="fp">${fp} 부터~ <small style="font-size:14px;color:var(--muted);font-weight:500">VAT 별도</small></p>`:''}</div>
+ ${rel.length||sim.length?`<div class="rel">${rel.length?`<div><h3>+ 공정연결(연관)상품</h3>${li(rel)}</div>`:''}${sim.length?`<div><h3>+ 대체상품</h3>${li(sim)}</div>`:''}</div>`:''}
+ <section class="blk">${specTable(it)}</section>
+ ${info.length?`<section class="blk"><h2>제품 정보</h2><div class="info">${info.map(([k,l])=>`<div><b>${l}</b><span>${esc(it.info[k])}</span></div>`).join('')}</div></section>`:''}
+ ${has(it.detail)?`<section class="blk"><h2>상세설명</h2><p class="detail">${esc(it.detail)}</p></section>`:''}
+ ${gal(it.photos,'제품 사진')}${gal(it.draws,'도면','dw')}${gal(it.site,'시공사진')}
+ <p class="note">문의 전화 <b>${esc(SET.tel)}</b> · 여러 제품은 견적함에 담아 <a href="#quote">견적내역 문의</a>로 한 번에 보내 주세요.</p>
+ <div style="height:40px"></div></div>${band()}`;
+}
+
+/* 견적함 */
+function addQ(iid,rid,qty=1){
+ const it=I(iid);if(!it)return;const r=it.rows.find(x=>x.id===rid);
+ const name=r?rowName(it,r):it.name,spec=r?.spec||'',unit=r?unitOf(r):'';
+ const same=quote.find(q=>q.iid===iid&&q.rid===(rid||''));
+ if(same)same.qty=(+same.qty||0)+qty;else quote.push({iid,rid:rid||'',name,spec,unit,qty});
+ saveQ();
+}
+const itemLines=list=>list.map((q,i)=>`${i+1}. ${q.name}${q.spec?' / '+q.spec:''} / ${q.qty}${q.unit||'개'}`).join('\n');
+const infoLines=f=>[['성함',f.name],['회사·현장명',f.company],['휴대폰',f.phone],['이메일',f.email],['현장 주소',f.site],['납품 희망일',f.date],['요청사항',f.memo]].filter(([,v])=>has(v)).map(([k,v])=>`${k}: ${v}`).join('\n');
+const notifyText=()=>[SET.notifyEmail&&'담당자 이메일',SET.notifySms&&'담당자 휴대폰 문자'].filter(Boolean).join('과 ')||'관리자 화면';
+function checkContact(phone,email){
+ if(!phone&&!email)return '휴대폰 번호나 이메일 주소 중 하나를 입력해 주세요.';
+ if(phone&&!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(phone))return '휴대폰 번호 형식을 확인해 주세요. 예: 010-1234-5678';
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return '이메일 주소 형식을 확인해 주세요.';
+ return '';
+}
+function pageQuote(){
+ const d=id=>esc(drafts[id]??'');
+ if(sent)return `<div class="wrap"><p class="crumb"><a href="#home">홈</a> › 견적문의</p><div class="sh"><div><h2>견적내역 문의</h2></div></div>
+  <div class="done" style="max-width:760px"><h3>견적 문의가 접수되었습니다</h3><p class="note" style="margin:0">실제 사이트에서는 이 내용이 ${notifyText()}(으)로 전달되고 관리자 화면에 저장됩니다. 시안에서는 이 브라우저의 관리자 화면에만 저장됩니다.</p>
+  <pre id="sentTxt">${esc(sent)}</pre><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-copy="sentTxt">내용 복사</button><button class="btn" data-reset>새 문의 작성</button></div></div><div style="height:72px"></div></div>`;
+ const items=quote.map((q,i)=>`<tr class="qi"><td>${I(q.iid)?`<a href="#item-${esc(q.iid)}">${esc(q.name)}</a>`:esc(q.name)}</td><td>${q.rid?esc(q.spec||'—'):`<input data-qspectxt="${i}" value="${esc(q.spec)}" placeholder="규격 입력" aria-label="규격">`}</td><td><input class="qty" type="number" min="1" value="${esc(q.qty)}" data-qqty="${i}" aria-label="수량"> ${esc(q.unit||'')}</td><td><button class="x" data-rm="${i}" aria-label="삭제">×</button></td></tr>`).join('');
+ return `<div class="wrap"><p class="crumb"><a href="#home">홈</a> › 견적문의</p><div class="sh"><div><h2>견적내역 문의</h2><p class="d">견적함에 담은 제품을 확인하고, 연락받을 휴대폰 번호나 이메일을 남겨 주세요.</p></div></div>
+ <div class="ql"><div>${quote.length?`<table class="t stack"><thead><tr><th>품명</th><th>규격</th><th>수량</th><th>삭제</th></tr></thead><tbody>${items}</tbody></table><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><a class="btn ghost sm" href="#cat-${esc(D.cats[0]?.id||'')}">제품 더 담기</a><button class="btn ghost sm" data-clear>견적함 비우기</button></div>`
+  :`<div class="empty">견적함이 비어 있습니다.<br>제품 페이지 단가표에서 ‘담기’를 눌러 주세요.<br><br><a class="btn" href="#cat-${esc(D.cats[0]?.id||'')}">제품 보러 가기</a></div>`}</div>
+ <form class="form" id="qForm" novalidate><h3>문의하는 분</h3>
+  <div class="two"><label>성함·담당자<input id="q-name" data-keep value="${d('q-name')}" autocomplete="name"></label><label>회사·현장명<input id="q-company" data-keep value="${d('q-company')}" autocomplete="organization"></label></div>
+  <div class="two"><label><span>휴대폰 번호 <span class="req">(둘 중 하나 필수)</span></span><input id="q-phone" data-keep type="tel" inputmode="tel" placeholder="010-1234-5678" value="${d('q-phone')}" autocomplete="tel"></label><label>이메일 주소<input id="q-email" data-keep type="email" placeholder="name@company.com" value="${d('q-email')}" autocomplete="email"></label></div>
+  <label>현장 주소<input id="q-site" data-keep placeholder="운반비 산정에 필요합니다" value="${d('q-site')}"></label>
+  <label>납품 희망일<input id="q-date" data-keep type="date" value="${d('q-date')}"></label>
+  <label>요청사항<textarea id="q-memo" data-keep rows="4" placeholder="도면 요청, 하차 조건 등">${d('q-memo')}</textarea></label>
+  <label class="chk"><input type="checkbox" id="q-agree" data-keep ${drafts['q-agree']?'checked':''}><span>견적 안내를 위해 연락처를 수집·이용하는 데 동의합니다.</span></label>
+  <p class="err" id="qErr" role="alert"></p><button class="btn" style="min-height:52px;font-size:17px">견적내역 문의하기</button></form></div><div style="height:72px"></div></div>`;
+}
+
+/* 안내 */
+const simple=(title,body)=>`<div class="wrap"><p class="crumb"><a href="#home">홈</a> › ${esc(SET.guideLabel)} › ${title}</p><div class="chips">${GUIDE().map(([k,t])=>`<a class="chip ${t===title?'on':''}" href="#${k}">${t}</a>`).join('')}</div><div class="sh"><div><h2>${title}</h2></div></div>${body}<div style="height:72px"></div></div>`;
+const pageGuide=()=>simple('주문안내',stepsHtml()+`<div class="about" style="margin-top:48px"><div><h3 style="margin-bottom:10px">상차·운반</h3><p class="note" style="font-size:16px">상차 수량은 25톤 차량 기준입니다. 현장 진입 조건(도로 폭, 하차 장비)을 미리 알려 주시면 차량을 맞춰 배차합니다.</p></div><div><h3 style="margin-bottom:10px">결제·세금계산서</h3><p class="note" style="font-size:16px">견적이 확정되면 결제 방법과 세금계산서 발행 일정을 안내합니다.</p></div></div>`);
+const pageFaq=()=>simple('자주 묻는 질문',faqHtml(FAQ));
+const pageLocation=()=>simple('오시는 길',`<div class="about"><div><table class="t"><tbody>${[['주소',SET.addr],['전화',SET.tel],['팩스',SET.fax],['담당자',SET.mobile],['이메일',SET.email],['운영 시간',SET.hours]].filter(([,v])=>has(v)).map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><p style="margin-top:16px"><a class="btn ghost" href="https://map.naver.com/p/search/${encodeURIComponent(SET.addr.replace(/^\(\d+\)\s*/,''))}" target="_blank" rel="noopener">네이버 지도에서 보기</a></p></div><div class="empty">실제 사이트에서는 이 자리에 지도가 들어갑니다.</div></div>`);
+const notFound=()=>`<div class="wrap sec"><div class="empty">찾는 페이지가 없습니다. <a href="#home">처음으로</a></div></div>`;
+
+/* 검색: 품명과 규격을 함께. 숫자는 규격 숫자와 정확히 일치할 때만 */
+function pageSearch(){
+ const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
+ const toks=searchQ.trim().split(/\s+/).filter(Boolean);
+ const words=toks.filter(t=>!/^\d+$/.test(t)).map(norm),nums=toks.filter(t=>/^\d+$/.test(t));
+ const out=[];
+ if(toks.length)for(const it of D.items){
+  const base=norm([it.name,G(it.grp)?.name,C(it.cat)?.name].join('|'));
+  const rows=rowsOf(it).filter(r=>{const hay=base+norm(r.name)+norm(r.spec);const ns=String(r.spec||'').match(/\d+(\.\d+)?/g)||[];return words.every(w=>hay.includes(w))&&nums.every(n=>ns.includes(n))});
+  const nameHit=!nums.length&&words.every(w=>base.includes(w));
+  if(rows.length||nameHit)out.push([it,rows]);
+ }
+ return `<div class="wrap srch"><p class="crumb"><a href="#home">홈</a> › 검색</p><div class="sh"><div><h2>‘${esc(searchQ)}’ 검색 결과</h2><p class="d">제품 ${out.length}종${out.some(o=>o[1].length)?` · 규격 ${out.reduce((a,o)=>a+o[1].length,0)}건`:''} · 품명과 규격 사이를 띄어 검색하면 해당 규격만 모아 보여 줍니다.</p></div></div>
+ ${out.length?out.map(([it,rows])=>`<h3><a href="#item-${esc(it.id)}">${esc(it.name)}</a><small class="note" style="margin:0">${catLabel(it)}</small></h3>${rows.length?`<div class="scroll"><table class="t stack"><thead><tr><th>품명</th><th>규격</th><th>단위</th><th class="num">도매단가</th><th>견적</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(rowName(it,r))}</td><td><b>${esc(r.spec||'')}</b></td><td>${esc(r.unit||'')}</td><td class="num pr">${num(r.price)?won(r.price):esc(r.price||'')}</td><td><button class="btn sm ghost" data-addq="${esc(it.id)}|${esc(r.id)}">담기</button></td></tr>`).join('')}</tbody></table></div>`:`<p class="note" style="margin:0 0 8px"><a href="#item-${esc(it.id)}">제품 페이지 보기 ›</a></p>`}`).join('')
+  :'<div class="empty">맞는 제품이 없습니다. 품명이나 규격으로 다시 찾아보세요.</div>'}<div style="height:72px"></div></div>`;
+}
+
+/* 사진·도면 팝업 (케이토목의 사진 칸) */
+function popup(iid,rid){
+ const it=I(iid),r=it.rows.find(x=>x.id===rid)||{};
+ const fig=(ref,cap)=>`<figure>${pic(ref,cap)}<figcaption>${cap}</figcaption></figure>`;
+ const ps=[isRef(r.img)?r.img:null,...it.photos].filter(isRef).filter((v,i,a)=>a.indexOf(v)===i);
+ const dw=[isRef(r.draw)?r.draw:null,...(isRef(r.draw)?[]:it.draws)].filter(isRef);
+ const info=INFO.filter(([k])=>has(it.info?.[k]));
+ const d=$('#dlg');d.className='big';
+ d.innerHTML=`<div class="pop"><div class="hd"><h3>${esc(rowName(it,r))}${r.spec?` <small style="font-weight:600;color:var(--muted)">${esc(r.spec)}</small>`:''}</h3>${okUrl(it.drawing)?`<a class="btn sm ghost" href="${esc(it.drawing.trim())}" target="_blank" rel="noopener">도면보기</a>`:''}${okUrl(it.priceRef)?`<a class="btn sm ghost" href="${esc(it.priceRef.trim())}" target="_blank" rel="noopener">물가정보보기</a>`:''}<button class="btn sm" data-addq="${esc(iid)}|${esc(rid)}">견적함에 담기</button><button class="x" data-close aria-label="닫기">×</button></div>
+ <div class="strip">${ps.map((p,i)=>fig(p,'제품 사진'+(ps.length>1?' '+(i+1):''))).join('')}${dw.map((p,i)=>fig(p,'도면'+(dw.length>1?' '+(i+1):''))).join('')}${it.site.filter(isRef).map((p,i)=>fig(p,'시공사진 '+(i+1))).join('')}</div>
+ ${info.length?`<div class="info">${info.map(([k,l])=>`<div><b>${l}</b><span>${esc(it.info[k])}</span></div>`).join('')}</div>`:''}</div>`;
+ hydrate(d);try{d.showModal()}catch(e){d.setAttribute('open','')}
+}
+function lightbox(ref){const d=$('#dlg');d.className='big';d.innerHTML=`<div class="pop"><div class="hd"><span style="flex:1"></span><button class="x" data-close aria-label="닫기">×</button></div><div class="lb">${pic(ref,'크게 보기')}</div></div>`;hydrate(d);try{d.showModal()}catch(e){d.setAttribute('open','')}}
+
+/* 라우팅 */
+function route(){
+ let h=location.hash.slice(1)||'home';if(h.startsWith('product-'))h='item-'+h.slice(8);let html;
+ document.body.classList.remove('nav-open');$('#menuBtn').setAttribute('aria-expanded','false');
+ if(h==='home')html=pageHome();
+ else if(h.startsWith('cat-'))html=pageCat(h.slice(4));
+ else if(h.startsWith('grp-'))html=pageGrp(h.slice(4));
+ else if(h.startsWith('item-'))html=pageItem(h.slice(5));
+ else if(h==='quote')html=pageQuote();
+ else if(h==='guide')html=pageGuide();
+ else if(h==='faq')html=pageFaq();
+ else if(h==='location')html=pageLocation();
+ else if(h==='search')html=pageSearch();
+ else if(h==='procure')html=simple('인증·등록',`<p class="d" style="margin:-8px 0 24px;font-size:19px;font-weight:700;color:var(--head)">타협 없는 품질의 기준, 나라장터 등록부터 KS·단체표준인증까지 모두 갖췄습니다.</p>`+naraBox());
+ else html=notFound();
+ $('#app').innerHTML=html;renderNav();hydrate($('#app'));$('#qcount').textContent=quote.length;
+ document.activeElement?.blur?.();
+}
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+addEventListener('hashchange',()=>{sel.clear();route();scrollTo(0,0)});
+addEventListener('storage',()=>{D=WC.loadData();SET=WC.loadSet();renderFoot();route()});
+
+/* 이 제품만 문의 (선택한 규격 또는 제품 전체) */
+function oneDialog(it){
+ const picked=[...sel].filter(k=>k.startsWith(it.id+'|')).map(k=>it.rows.find(r=>r.id===k.split('|')[1])).filter(Boolean);
+ const list=picked.length?picked.map(r=>({name:rowName(it,r),spec:r.spec||'',unit:unitOf(r),qty:1})):[{name:it.name,spec:'',unit:'',qty:1}];
+ const lines=list.map(x=>`${x.name}${x.spec?' / '+x.spec:''}`).join('\n');
+ const d=$('#dlg');d.className='';
+ if(SET.smsButton){
+  const body=`[월드콘텍 견적문의]\n${lines}\n수량: \n현장 주소: \n성함: `;const to=String(SET.mobile).replace(/\D/g,'');
+  d.innerHTML=`<div class="dl"><h3>이 제품 문자로 문의</h3><pre id="smsTxt">${esc(body)}</pre><p>받는 번호 <b>${esc(SET.mobile)}</b> · 문자 앱이 열리지 않으면 위 내용을 복사해 이 번호로 보내 주세요.</p><div class="acts"><button class="btn ghost" data-copy="smsTxt">내용 복사</button><a class="btn" href="sms:${esc(to)}?&body=${encodeURIComponent(body)}">문자 앱 열기</a><button class="btn ghost" data-close>닫기</button></div></div>`;
+ }else{
+  d.innerHTML=`<form class="dl" id="oneForm" novalidate data-iid="${esc(it.id)}"><h3>이 제품 문의</h3><pre>${esc(lines)}</pre><p>${picked.length?'단가표에서 선택한 규격입니다.':'단가표에서 규격을 선택하면 그 규격만 문의할 수 있습니다.'}</p>
+  <div class="two"><label><span>휴대폰 번호 <span class="req">(둘 중 하나 필수)</span></span><input id="o-phone" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel"></label><label>이메일 주소<input id="o-email" type="email" placeholder="name@company.com" autocomplete="email"></label></div>
+  <label>수량·요청사항<textarea id="o-memo" rows="3" placeholder="수량, 현장 주소, 납품 희망일 등"></textarea></label>
+  <label class="chk"><input type="checkbox" id="o-agree"><span>견적 안내를 위해 연락처를 수집·이용하는 데 동의합니다.</span></label>
+  <p class="err" id="oErr" role="alert"></p><div class="acts"><button type="button" class="btn ghost" data-close>닫기</button><button class="btn">문의 보내기</button></div></form>`;
+  d._list=list;
+ }
+ try{d.showModal()}catch(e){d.setAttribute('open','')}
+}
+async function copy(id){try{await navigator.clipboard.writeText($('#'+id).textContent);toast('복사했습니다')}catch(e){toast('복사하지 못했습니다. 내용을 길게 눌러 직접 복사해 주세요.')}}
+const closeDlg=()=>{const d=$('#dlg');try{d.close()}catch(e){}d.removeAttribute('open')};
+
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('button,a');if(!t)return;const X=t.dataset;
+ if(X.addq!=null){const [iid,rid]=X.addq.split('|');addQ(iid,rid);const it=I(iid),r=it?.rows.find(x=>x.id===rid);toast(`견적함에 담았습니다 · ${r?rowName(it,r)+' '+(r.spec||''):it?.name}`);return}
+ if(X.addsel){const ks=[...sel].filter(k=>k.startsWith(X.addsel+'|'));if(!ks.length){toast('단가표에서 담을 규격을 먼저 선택해 주세요.');return}ks.forEach(k=>addQ(...k.split('|')));sel.clear();document.querySelectorAll('[data-sel],[data-selall]').forEach(e=>e.checked=false);toast(`${ks.length}개 규격을 견적함에 담았습니다`);return}
+ if(X.one){oneDialog(I(X.one));return}
+ if(X.pop){popup(...X.pop.split('|'));return}
+ if(X.lb){lightbox(X.lb);return}
+ if(X.lbi){const it=I(X.lbi),r=isRef(it.thumb)?it.thumb:it.photos.find(isRef);if(r)lightbox(r);return}
+ if(X.tab){homeTab=X.tab;$('#allTiles').innerHTML=allTiles();hydrate($('#allTiles'));return}
+ if('close' in X){closeDlg();return}
+ if(X.copy){copy(X.copy);return}
+ if(X.rm){quote.splice(+X.rm,1);saveQ();route();return}
+ if('clear' in X){quote=[];saveQ();route();return}
+ if('reset' in X){sent=null;route();return}
+});
+document.addEventListener('change',ev=>{
+ const e=ev.target,X=e.dataset;
+ if(X.sel){e.checked?sel.add(X.sel):sel.delete(X.sel);return}
+ if(X.selall){document.querySelectorAll(`[data-sel^="${CSS.escape(X.selall)}|"]`).forEach(c=>{c.checked=e.checked;e.checked?sel.add(c.dataset.sel):sel.delete(c.dataset.sel)});return}
+});
+document.addEventListener('input',ev=>{
+ const e=ev.target,X=e.dataset;
+ if('keep' in X)drafts[e.id]=e.type==='checkbox'?e.checked:e.value;
+ if(X.qqty){quote[+X.qqty].qty=Math.max(1,+e.value||1);saveQ()}
+ if(X.qspectxt){quote[+X.qspectxt].spec=e.value;saveQ()}
+});
+document.addEventListener('submit',ev=>{
+ ev.preventDefault();const f=ev.target;
+ if(['hsForm','heroSearch','dsForm'].includes(f.id)){searchQ=f.querySelector('input').value;if(!searchQ.trim())return;go('search');return}
+ if(f.id==='qForm'){
+  const v=k=>($('#q-'+k)?.value||'').trim(),err=$('#qErr');
+  if(!quote.length){err.textContent='견적함이 비어 있습니다. 먼저 제품을 담아 주세요.';return}
+  const m=checkContact(v('phone'),v('email'));if(m){err.textContent=m;return}
+  if(!$('#q-agree').checked){err.textContent='연락처 수집·이용에 동의해 주세요.';return}
+  const info={name:v('name'),company:v('company'),phone:v('phone'),email:v('email'),site:v('site'),date:v('date'),memo:v('memo')};
+  sent=`[월드콘텍 견적내역 문의]\n${itemLines(quote)}\n\n${infoLines(info)}`;
+  WC.addInq({kind:'견적함',items:structuredClone(quote),...info});
+  Object.keys(drafts).forEach(k=>k.startsWith('q-')&&delete drafts[k]);route();scrollTo(0,0);return}
+ if(f.id==='oneForm'){
+  const v=k=>($('#o-'+k)?.value||'').trim(),err=$('#oErr');
+  const m=checkContact(v('phone'),v('email'));if(m){err.textContent=m;return}
+  if(!$('#o-agree').checked){err.textContent='연락처 수집·이용에 동의해 주세요.';return}
+  WC.addInq({kind:'제품 문의',items:$('#dlg')._list||[],phone:v('phone'),email:v('email'),memo:v('memo')});
+  $('#dlg').innerHTML=`<div class="dl"><h3>문의가 접수되었습니다</h3><p>담당자가 남겨 주신 연락처로 안내드립니다. 실제 사이트에서는 ${notifyText()}(으)로 전달됩니다.</p><div class="acts"><button class="btn" data-close>닫기</button></div></div>`;
+ }
+});
+$('nav.main').addEventListener('click',e=>{if(e.target.closest('a'))$('nav.main').classList.add('hush')});
+$('nav.main').addEventListener('mouseleave',()=>$('nav.main').classList.remove('hush'));
+$('nav.main').addEventListener('keydown',()=>$('nav.main').classList.remove('hush'));
+$('#menuBtn').addEventListener('click',()=>{const o=document.body.classList.toggle('nav-open');$('#menuBtn').setAttribute('aria-expanded',o)});
+
+window.claude?.hot?.snapshot?.(()=>({drafts,sent,homeTab}));
+const start=d=>{drafts=d?.drafts||{};sent=d?.sent||null;homeTab=d?.homeTab||'';renderFoot();route()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
