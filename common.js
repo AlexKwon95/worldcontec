@@ -58,7 +58,8 @@ function kindOf(n){
 const blankItem=(o={})=>({id:'',cat:'',grp:'',name:'',kind:'box',main:false,summary:'',thumb:'',cols:preset(''),rows:[],related:[],similar:[],
  info:{use:'',material:'',place:'',method:''},detail:'',note:'',photos:[],draws:[],site:[],drawing:'',priceRef:'',...o});
 function defaults(){
- const items=TREE.prods.map(([id,cat,grp,name])=>blankItem({id,cat,grp,name,kind:kindOf(name),main:TREE.main.includes(id),cols:preset(name),thumb:(TREE.img||{})[id]||''}));
+ const SP=window.WC_SPECS||{};
+ const items=TREE.prods.map(([id,cat,grp,name])=>blankItem({id,cat,grp,name,kind:kindOf(name),main:TREE.main.includes(id),cols:SP[id]?structuredClone(SP[id].cols):preset(name),rows:SP[id]?structuredClone(SP[id].rows):[],thumb:(TREE.img||{})[id]||''}));
  return {cats:structuredClone(TREE.cats),items};
 }
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -67,7 +68,10 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let warn=m=>console.warn(m);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){warn('브라우저 저장 공간이 부족해 저장하지 못했습니다.');return false}}};
-const loadData=()=>{const d=store.get('wc3-data',null);if(!d)return defaults();const im=TREE.img||{};d.items.forEach(it=>{if(!it.thumb&&im[it.id]&&!it._noimg)it.thumb=im[it.id]});return d};
+/* 규격표 데이터(specs.js): 이 브라우저에 저장된 제품 중 규격 행이 비어 있는 제품만 채움 */
+const loadData=()=>{const d=store.get('wc3-data',null);if(!d)return defaults();const im=TREE.img||{},SP=window.WC_SPECS||{};
+ d.items.forEach(it=>{if(!it._noimg&&im[it.id]&&(!it.thumb||isFile(it.thumb)))it.thumb=im[it.id];
+  if(SP[it.id]&&!(it.rows||[]).length){it.cols=structuredClone(SP[it.id].cols);it.rows=structuredClone(SP[it.id].rows)}});return d};
 const saveData=d=>store.set('wc3-data',d);
 const loadSet=()=>{const s={...DEF_SET,...store.get('wc2-set',{})};if(s.tel==='041-549-7886'&&s.fax!=='041-549-7886'){s.tel=DEF_SET.tel;s.fax=DEF_SET.fax}return s};
 const saveSet=s=>store.set('wc2-set',s);
@@ -112,7 +116,10 @@ const ART={
  cover:()=>{let s=`<ellipse cx="100" cy="80" rx="64" ry="30" fill="#55606c"/><ellipse cx="100" cy="74" rx="64" ry="30" fill="#7d8894" stroke="#4d5966"/><ellipse cx="100" cy="74" rx="48" ry="22" fill="none" stroke="#5a6571" stroke-width="2"/>`;for(let i=-3;i<=3;i++)s+=`<line x1="${100+i*12-14}" y1="60" x2="${100+i*12+14}" y2="88" stroke="#5a6571" stroke-width="2"/>`;return s}
 };
 const art=(k,label)=>`<svg viewBox="0 0 200 140" role="img" aria-label="${esc(label||'')} 그림"><rect width="200" height="140" style="fill:light-dark(#eef1f4,#14283b)"/>${(ART[k]||ART.box)()}</svg>`;
-const thumb=it=>isRef(it.thumb)?pic(it.thumb,it.name+' 사진'):isRef(it.photos?.[0])?pic(it.photos[0],it.name+' 사진'):art(it.kind,it.name);
+/* 사진 대체 텍스트: 용도(중분류)+제품명 */
+const GN={};TREE.cats.forEach(c=>c.groups.forEach(g=>{GN[g.id]=g.name}));
+const altOf=it=>{const g=GN[it.grp]||'',b=g.replace(/\(.*\)/,'');return (g&&!/기타/.test(g)&&!it.name.includes(b)?g+' ':'')+it.name+' 제품 사진'};
+const thumb=it=>isRef(it.thumb)?pic(it.thumb,altOf(it)):isRef(it.photos?.[0])?pic(it.photos[0],altOf(it)):art(it.kind,it.name);
 const KINDS=[['flume','U형 수로관'],['bench','벤치형 수로관'],['lgutter','측구'],['box','사각 구조물'],['boxlid','뚜껑형 수로관'],['manhole','원형 구조물'],['pipe','관'],['blocks','블록'],['curb','경계석'],['paver','포장재'],['grating','그레이팅'],['cover','주철 뚜껑']];
 
 function shrink(file,max=1400){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const r=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*r);cv.height=Math.round(im.height*r);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.84))};im.src=fr.result};fr.readAsDataURL(file)})}

@@ -135,6 +135,7 @@ dialog::backdrop{background:rgb(5 15 25/.55)}
 .paste textarea{font-size:14px;font-family:ui-monospace,Consolas,monospace}
 details.hlp{font-size:14px;color:var(--muted)}details.hlp summary{cursor:pointer;font-weight:700;color:var(--head)}
 </style>
+<script src="specs.js"></script>
 <script src="common.js"></script>
 <script>
 {
@@ -313,7 +314,7 @@ function applyImport(){
 function vInq(){
  const l=WC.loadInq();
  return `<div class="ph"><div><h1>견적 문의</h1><p>홈페이지에서 들어온 문의입니다. 새 문의 ${l.filter(q=>!q.done).length}건 · 전체 ${l.length}건</p></div></div>
- ${l.length?l.map(q=>{const txt=[(q.items||[]).map((it,i)=>`${i+1}. ${it.name}${it.spec?' / '+it.spec:''} / ${it.qty}${it.unit||'개'}`).join('\n'),'',[['성함',q.name],['회사·현장명',q.company],['휴대폰',q.phone],['이메일',q.email],['현장 주소',q.site],['납품 희망일',q.date],['요청사항',q.memo]].filter(([,v])=>has(v)).map(([k,v])=>`${k}: ${v}`).join('\n')].join('\n');
+ ${l.length?l.map(q=>{const txt=[(q.items||[]).map((it,i)=>`${i+1}. ${it.name}${it.spec?' / '+it.spec:''} / ${it.qty}${it.unit||'개'}`).join('\n'),'',[['성함',q.name],['회사·현장명',q.company],['휴대폰',q.phone],['이메일',q.email],['납품 지역',q.site],['납품 희망일',q.date],['요청사항',q.memo]].filter(([,v])=>has(v)).map(([k,v])=>`${k}: ${v}`).join('\n')].join('\n');
   return `<div class="inq ${q.done?'done':''}"><div class="hd"><span class="tag ${q.done?'':'g'}">${q.done?'처리 완료':'새 문의'}</span><b>${esc(q.kind||'')}</b><span class="muted">${esc(q.at)}</span><span style="flex:1"></span><button class="btn sm ghost" data-done="${esc(q.id)}">${q.done?'새 문의로 되돌리기':'처리 완료'}</button><button class="btn sm ghost" data-cpinq="${esc(q.id)}">복사</button><button class="btn sm ghost del" data-delinq="${esc(q.id)}">삭제</button></div><pre id="iq-${esc(q.id)}">${esc(txt)}</pre></div>`}).join(''):'<div class="box muted">아직 들어온 문의가 없습니다.</div>'}`;
 }
 
